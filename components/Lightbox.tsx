@@ -9,7 +9,6 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import type { PhotoItem } from "@/lib/content";
-import { withBase } from "@/lib/paths";
 
 export function Lightbox({
   images,
@@ -131,7 +130,7 @@ export function Lightbox({
         </button>
 
         <Image
-          src={withBase(image.src)}
+          src={image.src}
           alt={image.alt}
           width={image.width}
           height={image.height}

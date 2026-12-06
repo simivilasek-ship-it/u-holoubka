@@ -11,14 +11,26 @@ import {
   PHONE_HREF,
   PHONE_LABEL,
 } from "@/lib/content";
-import { buildSiteMetadata, SITE_NAME } from "@/lib/site";
+import { buildSiteMetadata, SITE_NAME, SITE_URL } from "@/lib/site";
+
+const base = buildSiteMetadata("cs");
 
 export const metadata = {
-  ...buildSiteMetadata("cs"),
+  ...base,
   title: `Ochrana osobních údajů | ${SITE_NAME}`,
   description:
     "Jak Ubytování u Holoubka zpracovává osobní údaje z poptávek a komunikace s hosty.",
-  alternates: { canonical: "/ochrana-udaju/" },
+  alternates: {
+    canonical: "/ochrana-udaju/",
+    languages: { "cs-CZ": "/ochrana-udaju/" },
+  },
+  openGraph: {
+    ...base.openGraph,
+    url: `${SITE_URL}/ochrana-udaju/`,
+    title: `Ochrana osobních údajů | ${SITE_NAME}`,
+    description:
+      "Jak Ubytování u Holoubka zpracovává osobní údaje z poptávek a komunikace s hosty.",
+  },
   robots: { index: true, follow: true },
 };
 

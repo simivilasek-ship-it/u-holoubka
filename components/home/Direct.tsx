@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ctaPrimary, getDict, getPhoto, PREVIO_URL } from "@/lib/content";
-import { withBase } from "@/lib/paths";
 import type { Locale } from "@/lib/site";
 
 export function Direct({ locale }: { locale: Locale }) {
@@ -17,7 +16,7 @@ export function Direct({ locale }: { locale: Locale }) {
         <figure className="m-0 w-full max-w-[17rem] shrink-0 sm:max-w-[18.5rem] lg:mx-0">
           <div className="overflow-hidden rounded-[6px] shadow-[0_14px_36px_rgba(30,36,33,0.14)]">
             <Image
-              src={withBase(photo.src)}
+              src={photo.src}
               alt={photo.alt}
               width={photo.width}
               height={photo.height}

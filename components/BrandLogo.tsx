@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { withBase } from "@/lib/paths";
 
 /** Logo z dodaného wordmarku. */
 export function BrandLogo({
@@ -13,7 +12,7 @@ export function BrandLogo({
 
   return (
     <Image
-      src={withBase(src)}
+      src={src}
       alt="U Holoubka"
       width={1024}
       height={195}

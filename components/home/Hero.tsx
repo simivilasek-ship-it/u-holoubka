@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { getDict, getPhoto, PHONE_HREF, PHONE_LABEL, PREVIO_URL } from "@/lib/content";
-import { withBase } from "@/lib/paths";
 import type { Locale } from "@/lib/site";
 
 export function Hero({ locale }: { locale: Locale }) {
@@ -11,7 +10,7 @@ export function Hero({ locale }: { locale: Locale }) {
     <section id="uvod" className="hero" aria-labelledby="hero-heading">
       <div className="hero-media">
         <Image
-          src={withBase(image.src)}
+          src={image.src}
           alt={image.alt}
           width={image.width}
           height={image.height}
@@ -21,7 +20,7 @@ export function Hero({ locale }: { locale: Locale }) {
           className="hero-photo hero-photo-mobile"
         />
         <Image
-          src={withBase(image.src)}
+          src={image.src}
           alt={image.alt}
           width={image.width}
           height={image.height}

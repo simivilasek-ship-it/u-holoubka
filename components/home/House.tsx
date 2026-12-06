@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useState } from "react";
 import type { Swiper as SwiperType } from "swiper";
 import { EffectCoverflow } from "swiper/modules";
@@ -11,7 +12,6 @@ import {
   getPhoto,
   HOUSE_FACTS_ROW,
 } from "@/lib/content";
-import { withBase } from "@/lib/paths";
 import { sectionHref, type Locale } from "@/lib/site";
 
 import "swiper/css";
@@ -71,7 +71,7 @@ export function House({ locale }: { locale: Locale }) {
               const image = getPhoto(card.photoId, locale);
               return (
                 <SwiperSlide key={card.id} className="apartment-coverflow-slide">
-                  <a
+                  <Link
                     href={sectionHref(locale, "fotografie")}
                     className="apartment-coverflow-card"
                     aria-label={card.name[locale]}
@@ -79,7 +79,7 @@ export function House({ locale }: { locale: Locale }) {
                   >
                     <div className="apartment-coverflow-photo">
                       <Image
-                        src={withBase(image.src)}
+                        src={image.src}
                         alt=""
                         width={image.width}
                         height={image.height}
@@ -90,7 +90,7 @@ export function House({ locale }: { locale: Locale }) {
                       <span className="apartment-coverflow-dim" aria-hidden="true" />
                       <h3 className="apartment-coverflow-title">{card.name[locale]}</h3>
                     </div>
-                  </a>
+                  </Link>
                 </SwiperSlide>
               );
             })}

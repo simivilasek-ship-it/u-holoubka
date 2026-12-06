@@ -13,7 +13,6 @@ import {
   PHONE_SECONDARY_LABEL,
   PRIVACY_PATH,
 } from "@/lib/content";
-import { withBase } from "@/lib/paths";
 import { homeRoutes, sectionHref, type Locale } from "@/lib/site";
 
 export function Footer({ locale }: { locale: Locale }) {
@@ -58,7 +57,7 @@ export function Footer({ locale }: { locale: Locale }) {
               </Link>
             ))}
             <Link
-              href={withBase(PRIVACY_PATH)}
+              href={PRIVACY_PATH}
               className="text-sm text-white/65 no-underline transition-colors hover:text-accent-warm"
             >
               {t.footer.privacy}

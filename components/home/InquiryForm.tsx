@@ -10,7 +10,6 @@ import {
   PHONE_LABEL,
   PRIVACY_PATH,
 } from "@/lib/content";
-import { withBase } from "@/lib/paths";
 import type { Locale } from "@/lib/site";
 
 type Status = "idle" | "sending" | "success" | "validation" | "dateError" | "sendError";
@@ -191,7 +190,7 @@ export function InquiryForm({ locale }: { locale: Locale }) {
         <span>
           {f.gdpr}{" "}
           <Link
-            href={withBase(PRIVACY_PATH)}
+            href={PRIVACY_PATH}
             className="font-semibold text-accent underline-offset-2 hover:underline"
           >
             {f.gdprLink}

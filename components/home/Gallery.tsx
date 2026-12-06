@@ -9,7 +9,6 @@ import {
   getDict,
   getGalleryImages,
 } from "@/lib/content";
-import { withBase } from "@/lib/paths";
 import type { Locale } from "@/lib/site";
 
 export function Gallery({ locale }: { locale: Locale }) {
@@ -50,7 +49,7 @@ export function Gallery({ locale }: { locale: Locale }) {
                   className="group relative block size-full cursor-pointer overflow-hidden rounded-[6px] border-0 bg-dark/10 p-0 text-left"
                 >
                   <Image
-                    src={withBase(image.src)}
+                    src={image.src}
                     alt={image.alt}
                     width={image.width}
                     height={image.height}
