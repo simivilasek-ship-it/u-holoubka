@@ -1,0 +1,25 @@
+# Launch checklist — Ubytování u Holoubka
+
+## Už připraveno v repu
+
+- [x] `SITE_URL` = `https://ubytovaniuholoubka.cz`
+- [x] `public/CNAME` pro GitHub Pages
+- [x] Deploy workflow s `CUSTOM_DOMAIN=true`
+- [x] Secrets slots: Web3Forms, Form endpoint, Google verification
+- [x] `sitemap.xml` včetně `/ochrana-udaju/`
+- [x] Production build ověřen (`CUSTOM_DOMAIN=true npm run build`)
+
+## Co udělat při napojení hostingu
+
+1. Inicializovat git remote (pokud ještě není) a pushnout `main`
+2. V GitHub → Settings → Pages: Source = GitHub Actions
+3. U registrátora domény: CNAME `ubytovaniuholoubka.cz` → `*.github.io` (nebo A záznamy dle GH docs)
+4. Secrets (Settings → Secrets and variables → Actions):
+   - `NEXT_PUBLIC_WEB3FORMS_KEY` (doporučeno)
+   - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (z Search Console)
+5. Po deployi: [Google Search Console](https://search.google.com/search-console) → přidat URL prefix property → ověřit → odeslat `https://ubytovaniuholoubka.cz/sitemap.xml`
+6. Test: otevřít web, odeslat testovací poptávku, zavolat sticky CTA na mobilu
+
+## IČO
+
+Až majitelka pošle IČO / obchodní jméno, doplnit `OPERATOR_NAME` a `OPERATOR_ICO` v `lib/content.ts`.

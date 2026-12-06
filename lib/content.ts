@@ -1,0 +1,1058 @@
+import { imageSize } from "@/lib/image-sizes";
+import { homeRoutes, SITE_NAME, SITE_URL, type Locale } from "@/lib/site";
+
+/** Překlady v datech; web běží jen v češtině (`Locale = "cs"`). */
+export type L = { cs: string; en: string; de: string };
+
+/* ---------------------------------------------------------------------------
+ *  Overena fakta
+ * ------------------------------------------------------------------------- */
+export const ADDRESS_STREET = "Pasohlávky 70";
+export const ADDRESS_CITY = "Pasohlávky";
+export const ADDRESS_POSTAL = "691 22";
+export const ADDRESS_FULL = "Pasohlávky 70, 691 22 Pasohlávky";
+export const ADDRESS_REGION = { cs: "jižní Morava", en: "South Moravia", de: "Südmähren" };
+
+export const PHONE_LABEL = "+420 737 423 496";
+export const PHONE_HREF = "tel:+420737423496";
+// Existujici druhy telefon z predchozich podkladu webu
+export const PHONE_SECONDARY_LABEL = "+420 775 191 239";
+export const PHONE_SECONDARY_HREF = "tel:+420775191239";
+
+export const EMAIL = "pasohlavky2@gmail.com";
+export const EMAIL_HREF = `mailto:${EMAIL}`;
+
+export const PREVIO_URL =
+  "https://booking.previo.app/index/step-1/?hotId=788961&currency=CZK&lang=cs";
+
+export const MAX_GUESTS = 15;
+export const BEDROOMS_COUNT = 4;
+export const BATHROOMS_COUNT = 3;
+export const PARKING_CARS = 4;
+export const AREA_SQM = 250;
+export const BOOKING_RATING = "9,0";
+/** Ověřeno na Booking.com (profil hotelu, březen 2026 snapshot). */
+export const BOOKING_REVIEW_COUNT = 6;
+
+export const GEO = { lat: 48.90394, lng: 16.5453 };
+export const MAP_EMBED_URL =
+  "https://www.openstreetmap.org/export/embed.html?bbox=16.525%2C48.893%2C16.565%2C48.915&layer=mapnik&marker=48.90394%2C16.5453";
+export const MAPY_CZ_URL = "https://mapy.cz/zakladni?x=16.5453&y=48.90394&z=17";
+export const GOOGLE_MAPS_EMBED_URL =
+  "https://maps.google.com/maps?q=48.90394,16.5453&z=15&output=embed";
+
+export const BOOKING_URL = "https://www.booking.com/hotel/cz/ubytovani-u-holoubka.cs.html";
+
+/** Stejné jako hlavní telefon (WhatsApp). */
+export const WHATSAPP_NUMBER = "420737423496";
+export function whatsappHref(_locale: Locale = "cs") {
+  const text = "Dobrý den, chtěl(a) bych ověřit termín u Holoubka.";
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+/** Provozovatel. IČO doplní majitelka, až bude k dispozici. */
+export const OPERATOR_NAME = "Soukromý provozovatel";
+export const OPERATOR_ICO = "";
+export const CHECK_IN = "15:00-18:00";
+export const CHECK_OUT = "do 11:30";
+export const DAMAGE_DEPOSIT = "5 000 Kč";
+export const PRIVACY_PATH = "/ochrana-udaju/";
+
+export const ctaPrimary =
+  "inline-flex items-center justify-center whitespace-nowrap rounded-[6px] bg-accent px-[22px] py-[14px] text-[15px] font-semibold text-white no-underline transition-colors duration-200 hover:bg-accent-lt";
+export const ctaOutline =
+  "inline-flex items-center justify-center whitespace-nowrap rounded-[6px] border-[1.5px] border-accent bg-transparent px-[22px] py-[14px] text-[15px] font-semibold text-accent no-underline transition-colors duration-200 hover:bg-accent/10";
+export const ctaAccentOutline =
+  "inline-flex items-center justify-center whitespace-nowrap rounded-[6px] border-[1.5px] border-accent bg-transparent px-[22px] py-[14px] text-[15px] font-semibold text-accent no-underline transition-colors duration-200 hover:bg-accent/10";
+
+export const FEATURED_GALLERY_COUNT = 5;
+
+/* ---------------------------------------------------------------------------
+ *  Fotografie
+ * ------------------------------------------------------------------------- */
+export interface PhotoItem {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
+type RawPhoto = {
+  id: string;
+  label: L;
+  alt: L;
+};
+
+const RAW_PHOTOS: RawPhoto[] = [
+  {
+    id: "exterier-dum",
+    label: { cs: "dům zvenku", en: "house exterior", de: "Haus von außen" },
+    alt: {
+      cs: "Průčelí domu Ubytování u Holoubka v Pasohlávkách se zelenými okny a oblouky",
+      en: "Front view of Ubytování u Holoubka house in Pasohlávky with arches and green window frames",
+      de: "Vorderansicht des Hauses Ubytování u Holoubka in Pasohlávky mit Bögen und grünen Fenstern",
+    },
+  },
+  {
+    id: "holub-v-okne",
+    label: { cs: "holub v okně", en: "dove in the window", de: "Taube im Fenster" },
+    alt: {
+      cs: "Dekorativní holub ve zeleném okně domu Ubytování u Holoubka",
+      en: "Decorative dove in a green window at Ubytování u Holoubka",
+      de: "Dekorative Taube im grünen Fenster von Ubytování u Holoubka",
+    },
+  },
+  {
+    id: "kuchyne",
+    label: { cs: "kuchyň", en: "kitchen", de: "Küche" },
+    alt: {
+      cs: "Vybavená kuchyň s bílou linkou, pracovní deskou a stolem v domě Ubytování u Holoubka",
+      en: "Equipped kitchen with white units, worktop and table",
+      de: "Ausgestattete Küche mit weißer Küchenzeile, Arbeitsplatte und Tisch",
+    },
+  },
+  {
+    id: "obyvaci-pokoj",
+    label: { cs: "společný prostor", en: "living room", de: "Wohnzimmer" },
+    alt: {
+      cs: "Společný obývací prostor s velkou sedací soupravou",
+      en: "Shared living area with a large sofa",
+      de: "Gemeinsamer Wohnbereich mit großem Sofa",
+    },
+  },
+  {
+    id: "jidelna",
+    label: { cs: "jídelna", en: "dining room", de: "Esszimmer" },
+    alt: {
+      cs: "Jídelna s dlouhým dřevěným stolem pro společné stolování",
+      en: "Dining room with a long wooden table",
+      de: "Esszimmer mit langem Holztisch",
+    },
+  },
+  {
+    id: "herna-ping-pong",
+    label: { cs: "herna: stolní tenis", en: "game room: table tennis", de: "Spielzimmer: Tischtennis" },
+    alt: {
+      cs: "Herna se stolem na stolní tenis",
+      en: "Game room with a table tennis table",
+      de: "Spielzimmer mit Tischtennisplatte",
+    },
+  },
+  {
+    id: "herna-sipky",
+    label: { cs: "herna: šipky", en: "game room: darts", de: "Spielzimmer: Dart" },
+    alt: {
+      cs: "Terč na šipky v herně domu",
+      en: "Dartboard in the game room",
+      de: "Dartscheibe im Spielzimmer",
+    },
+  },
+  {
+    id: "loznice-1",
+    label: { cs: "první ložnice", en: "first bedroom", de: "erstes Schlafzimmer" },
+    alt: {
+      cs: "První ložnice v domě Ubytování u Holoubka",
+      en: "First bedroom in Ubytování u Holoubka",
+      de: "Erstes Schlafzimmer im Haus Ubytování u Holoubka",
+    },
+  },
+  {
+    id: "loznice-2",
+    label: { cs: "druhá ložnice", en: "second bedroom", de: "zweites Schlafzimmer" },
+    alt: {
+      cs: "Druhá ložnice v domě Ubytování u Holoubka",
+      en: "Second bedroom in Ubytování u Holoubka",
+      de: "Zweites Schlafzimmer im Haus Ubytování u Holoubka",
+    },
+  },
+  {
+    id: "loznice-3",
+    label: { cs: "třetí ložnice", en: "third bedroom", de: "drittes Schlafzimmer" },
+    alt: {
+      cs: "Třetí ložnice v domě Ubytování u Holoubka",
+      en: "Third bedroom in Ubytování u Holoubka",
+      de: "Drittes Schlafzimmer im Haus Ubytování u Holoubka",
+    },
+  },
+  {
+    id: "loznice-4",
+    label: { cs: "čtvrtá ložnice", en: "fourth bedroom", de: "viertes Schlafzimmer" },
+    alt: {
+      cs: "Čtvrtá ložnice v domě Ubytování u Holoubka",
+      en: "Fourth bedroom in Ubytování u Holoubka",
+      de: "Viertes Schlafzimmer im Haus Ubytování u Holoubka",
+    },
+  },
+  {
+    id: "koupelna-sprcha",
+    label: { cs: "koupelna se sprchou", en: "bathroom with shower", de: "Badezimmer mit Dusche" },
+    alt: {
+      cs: "Koupelna se sprchovým koutem",
+      en: "Bathroom with shower cabin",
+      de: "Badezimmer mit Dusche",
+    },
+  },
+  {
+    id: "koupelna-vana",
+    label: { cs: "koupelna s vanou", en: "bathroom with bathtub", de: "Badezimmer mit Badewanne" },
+    alt: {
+      cs: "Koupelna s vanou a umyvadlem",
+      en: "Bathroom with bathtub and sink",
+      de: "Badezimmer mit Badewanne und Waschbecken",
+    },
+  },
+  {
+    id: "obyvaci-pokoj-kamna",
+    label: { cs: "obývák s kamny", en: "living room with stove", de: "Wohnzimmer mit Ofen" },
+    alt: {
+      cs: "Obývací pokoj s kamny",
+      en: "Living room with a wood stove",
+      de: "Wohnzimmer mit Kaminofen",
+    },
+  },
+  {
+    id: "kuchyne-trouba",
+    label: { cs: "kuchyň: sporák a trouba", en: "kitchen: hob and oven", de: "Küche: Herd und Backofen" },
+    alt: {
+      cs: "Varná deska, trouba a digestoř v kuchyni",
+      en: "Cooktop, oven and extractor hood in the kitchen",
+      de: "Kochfeld, Backofen und Dunstabzug in der Küche",
+    },
+  },
+  {
+    id: "jidelna-detail",
+    label: { cs: "jídelní stůl", en: "dining table", de: "Esstisch" },
+    alt: {
+      cs: "Detail prostřeného jídelního stolu",
+      en: "Detail of the set dining table",
+      de: "Detail des gedeckten Esstisches",
+    },
+  },
+  {
+    id: "herna-detsky-koutek",
+    label: { cs: "herna: zázemí pro děti", en: "game room: kids area", de: "Spielzimmer: Kinderbereich" },
+    alt: {
+      cs: "Část herny pro děti",
+      en: "Children corner in the game room",
+      de: "Kinderbereich im Spielzimmer",
+    },
+  },
+  {
+    id: "koupelna-bezove-obklady",
+    label: { cs: "třetí koupelna", en: "third bathroom", de: "drittes Badezimmer" },
+    alt: {
+      cs: "Třetí koupelna v domě",
+      en: "Third bathroom in the house",
+      de: "Drittes Badezimmer im Haus",
+    },
+  },
+  {
+    id: "podkrovi-loznice",
+    label: { cs: "podkroví", en: "attic room", de: "Dachgeschoss" },
+    alt: {
+      cs: "Podkrovní část s lůžky",
+      en: "Attic sleeping area",
+      de: "Schlafbereich im Dachgeschoss",
+    },
+  },
+  {
+    id: "galerie-02-zahrada-posezeni",
+    label: { cs: "zahrada", en: "garden", de: "Garten" },
+    alt: {
+      cs: "Posezení v oplocené zahradě u domu Ubytování u Holoubka",
+      en: "Seating in the fenced garden at Ubytování u Holoubka",
+      de: "Sitzplatz im eingezäunten Garten von Ubytování u Holoubka",
+    },
+  },
+];
+
+export function getPhoto(id: string, locale: Locale): PhotoItem {
+  const found = RAW_PHOTOS.find((p) => p.id === id) ?? RAW_PHOTOS[0];
+  const src = `/foto/${found.id}.jpg`;
+  const { width, height } = imageSize(src);
+  return {
+    id: found.id,
+    src,
+    alt: found.alt[locale],
+    caption: found.label[locale],
+    width,
+    height,
+  };
+}
+
+export function getAllPhotos(locale: Locale): PhotoItem[] {
+  return RAW_PHOTOS.map((p) => {
+    const src = `/foto/${p.id}.jpg`;
+    const { width, height } = imageSize(src);
+    return {
+      id: p.id,
+      src,
+      alt: p.alt[locale],
+      caption: p.label[locale],
+      width,
+      height,
+    };
+  });
+}
+
+export function getGalleryImages(locale: Locale): PhotoItem[] {
+  return getAllPhotos(locale);
+}
+
+/* Coverflow karty */
+export const COVERFLOW_CARDS: Array<{ id: string; photoId: string; name: L }> = [
+  { id: "loznice", photoId: "loznice-1", name: { cs: "Ložnice", en: "Bedroom", de: "Schlafzimmer" } },
+  { id: "kuchyn", photoId: "kuchyne", name: { cs: "Kuchyň", en: "Kitchen", de: "Küche" } },
+  { id: "obyvak", photoId: "obyvaci-pokoj", name: { cs: "Obývák", en: "Living room", de: "Wohnzimmer" } },
+  { id: "herna", photoId: "herna-ping-pong", name: { cs: "Herna", en: "Game room", de: "Spielzimmer" } },
+  { id: "koupelna", photoId: "koupelna-sprcha", name: { cs: "Koupelna", en: "Bathroom", de: "Bad" } },
+];
+
+export const HOUSE_FACTS_ROW: Array<{ value: string; label: L }> = [
+  { value: "250 m²", label: { cs: "plocha", en: "area", de: "Fläche" } },
+  { value: "4", label: { cs: "ložnice", en: "bedrooms", de: "Schlafzimmer" } },
+  { value: "15", label: { cs: "osob", en: "guests", de: "Personen" } },
+  { value: "3", label: { cs: "koupelny", en: "bathrooms", de: "Bäder" } },
+  { value: "4", label: { cs: "parkovací místa", en: "parking spaces", de: "Parkplätze" } },
+];
+
+export const PROCESS_STEPS: Array<{ title: L; text: L }> = [
+  {
+    title: {
+      cs: "Termín a cena",
+      en: "Dates and price",
+      de: "Termin und Preis",
+    },
+    text: {
+      cs: "V Previu uvidíte volné termíny a cenu za celý dům.",
+      en: "In Previo you see available dates and the price for the whole house.",
+      de: "In Previo sehen Sie freie Termine und den Preis für das ganze Haus.",
+    },
+  },
+  {
+    title: {
+      cs: "Potvrzení",
+      en: "Confirmation",
+      de: "Bestätigung",
+    },
+    text: {
+      cs: "Po rezervaci přijde e-mail s potvrzením a informacemi k příjezdu.",
+      en: "After booking you get an email with confirmation and arrival details.",
+      de: "Nach der Buchung kommt eine E-Mail mit Bestätigung und Anreiseinfos.",
+    },
+  },
+  {
+    title: {
+      cs: "Příjezd",
+      en: "Arrival",
+      de: "Anreise",
+    },
+    text: {
+      cs: "Check-in od 15:00 do 18:00. Předání klíčů domluvíme předem.",
+      en: "Check-in from 15:00 to 18:00. We arrange key handover beforehand.",
+      de: "Check-in von 15:00 bis 18:00. Schlüsselübergabe stimmen wir vorher ab.",
+    },
+  },
+  {
+    title: {
+      cs: "Odjezd",
+      en: "Departure",
+      de: "Abreise",
+    },
+    text: {
+      cs: "Check-out do 11:30.",
+      en: "Check-out by 11:30.",
+      de: "Check-out bis 11:30.",
+    },
+  },
+];
+
+export const CONDITIONS_ROWS: Array<{ label: L; value: L; todo?: string }> = [
+  {
+    label: { cs: "Minimální pobyt", en: "Minimum stay", de: "Mindestaufenthalt" },
+    value: {
+      cs: "dle sezóny, uvidíte v Previu",
+      en: "seasonal, shown in Previo",
+      de: "je nach Saison, in Previo sichtbar",
+    },
+  },
+  {
+    label: { cs: "Příjezd", en: "Check-in", de: "Anreise" },
+    value: {
+      cs: "15:00-18:00 (čas nahlaste předem)",
+      en: "15:00-18:00 (tell us your time in advance)",
+      de: "15:00-18:00 (Ankunftszeit vorher mitteilen)",
+    },
+  },
+  {
+    label: { cs: "Odjezd", en: "Check-out", de: "Abreise" },
+    value: {
+      cs: "do 11:30",
+      en: "by 11:30",
+      de: "bis 11:30",
+    },
+  },
+  {
+    label: { cs: "Domácí mazlíčci", en: "Pets", de: "Haustiere" },
+    value: {
+      cs: "povolení, poplatek možný",
+      en: "allowed, fee may apply",
+      de: "erlaubt, Gebühr möglich",
+    },
+  },
+  {
+    label: { cs: "Kouření", en: "Smoking", de: "Rauchen" },
+    value: { cs: "nekuřácký dům", en: "non-smoking house", de: "Nichtraucherhaus" },
+  },
+  {
+    label: { cs: "Kauce", en: "Damage deposit", de: "Kaution" },
+    value: {
+      cs: "5 000 Kč převodem (7 dní před příjezdem, vrácení do 7 dní)",
+      en: "CZK 5,000 by transfer (7 days before arrival, refund within 7 days)",
+      de: "5.000 Kč per Überweisung (7 Tage vor Anreise, Rückerstattung binnen 7 Tagen)",
+    },
+  },
+  {
+    label: { cs: "Platba", en: "Payment", de: "Zahlung" },
+    value: {
+      cs: "dle rezervace; na místě hotovost",
+      en: "as per booking; cash on site",
+      de: "laut Buchung; vor Ort bar",
+    },
+  },
+  {
+    label: { cs: "Noční klid", en: "Quiet hours", de: "Nachtruhe" },
+    value: {
+      cs: "22:00-07:00",
+      en: "22:00-07:00",
+      de: "22:00-07:00",
+    },
+  },
+];
+
+export const GUEST_REVIEWS: Array<{ text: L; name: L; date: string }> = [
+  {
+    text: {
+      cs: "Prakticky vymyšlené pokoje, skvělé ubytování v soukromí.",
+      en: "Practically designed rooms, great private accommodation.",
+      de: "Praktisch eingerichtete Zimmer, tolle Unterkunft in Privatsphäre.",
+    },
+    name: { cs: "Host", en: "Guest", de: "Gast" },
+    date: "",
+  },
+  {
+    text: {
+      cs: "Ubytování skvělé, čisté, dobře vybavené, v domě možnost si zahrát ping pong nebo šipky, co ocení nejen děti. Je zde možno uschovat i kola. V blízkosti obchod i restaurace.",
+      en: "Great, clean and well-equipped stay, with table tennis and darts that kids and adults enjoy. Bicycle storage available. Shop and restaurant nearby.",
+      de: "Tolle, saubere und gut ausgestattete Unterkunft mit Tischtennis und Dart. Fahrradraum vorhanden. Geschäft und Restaurant in der Nähe.",
+    },
+    name: { cs: "Jiří", en: "Jiří", de: "Jiří" },
+    date: "",
+  },
+  {
+    text: {
+      cs: "Ubytování u Holoubka je nádherné. Skvěle vybavená kuchyň. Vše čisté, voňavé. Děti byly nadšené ze šipek a stolního tenisu. K dispozici je i úschovna kol. Určitě se budeme rádi vracet.",
+      en: "U Holoubka is wonderful. Excellent kitchen. Everything clean and fresh. The children loved the darts and table tennis. Bicycle storage too. We will gladly return.",
+      de: "U Holoubka ist wunderbar. Sehr gut ausgestattete Küche. Alles sauber und frisch. Die Kinder waren begeistert von Dart und Tischtennis. Auch Fahrradraum. Wir kommen gerne wieder.",
+    },
+    name: { cs: "Hana", en: "Hana", de: "Hana" },
+    date: "",
+  },
+];
+
+/** Orientační dojezdy z Pasohlávky 70. */
+export const SURROUNDINGS: Array<{ name: L; text: L; distance: L; todoDistance?: boolean }> = [
+  {
+    name: { cs: "Novomlýnské nádrže", en: "Nové Mlýny reservoirs", de: "Stauseen Nové Mlýny" },
+    text: {
+      cs: "Asi 500 m. Koupání, plachtění, windsurfing, stezky pěšky i na kole.",
+      en: "About 500 m. Swimming, sailing, windsurfing, walking and cycling paths.",
+      de: "Etwa 500 m. Baden, Segeln, Windsurfen, Fuß- und Radwege.",
+    },
+    distance: { cs: "500 m", en: "500 m", de: "500 m" },
+  },
+  {
+    name: { cs: "Aqualand Moravia", en: "Aqualand Moravia", de: "Aqualand Moravia" },
+    text: {
+      cs: "Aquapark otevřený celý rok.",
+      en: "Year-round aquapark.",
+      de: "Ganzjährig geöffneter Aquapark.",
+    },
+    distance: { cs: "3 min autem", en: "3 min by car", de: "3 Min. mit dem Auto" },
+  },
+  {
+    name: { cs: "Hotel Termal Mušov", en: "Hotel Termal Mušov", de: "Hotel Termal Mušov" },
+    text: {
+      cs: "Venkovní bazény u nádrží.",
+      en: "Outdoor pools by the reservoirs.",
+      de: "Außenpools an den Stauseen.",
+    },
+    distance: { cs: "3 min autem", en: "3 min by car", de: "3 Min. mit dem Auto" },
+  },
+  {
+    name: { cs: "Pálava", en: "Pálava", de: "Pálava" },
+    text: {
+      cs: "Kopce na výšlap a výhledy.",
+      en: "Hills for walks and views.",
+      de: "Hügel zum Wandern und für Aussicht.",
+    },
+    distance: { cs: "15 min autem", en: "15 min by car", de: "15 Min. mit dem Auto" },
+  },
+  {
+    name: { cs: "Mikulov", en: "Mikulov", de: "Mikulov" },
+    text: {
+      cs: "Zámek a historické centrum.",
+      en: "Chateau and historic centre.",
+      de: "Schloss und historisches Zentrum.",
+    },
+    distance: { cs: "15 min autem", en: "15 min by car", de: "15 Min. mit dem Auto" },
+  },
+  {
+    name: { cs: "Lednicko-valtický areál", en: "Lednice-Valtice Area", de: "Kulturlandschaft Lednice-Valtice" },
+    text: {
+      cs: "Zámky, parky, cyklostezky.",
+      en: "Chateaux, parks, cycle paths.",
+      de: "Schlösser, Parks, Radwege.",
+    },
+    distance: { cs: "35 min autem", en: "35 min by car", de: "35 Min. mit dem Auto" },
+  },
+];
+
+export const FAQ_ITEMS: Array<{ q: L; a: L; todo?: string }> = [
+  {
+    q: { cs: "Jak je řešené parkování?", en: "How does parking work?", de: "Wie ist das Parken geregelt?" },
+    a: {
+      cs: "Na pozemku za branou je místo až pro 4 auta. Kola dáte do úschovny.",
+      en: "Parking on the property behind the gate for up to 4 cars. Bikes go in the storage room.",
+      de: "Parkplätze auf dem Grundstück hinter dem Tor für bis zu 4 Autos. Fahrräder in den Abstellraum.",
+    },
+  },
+  {
+    q: { cs: "Kolik lidí smí v domě spát?", en: "How many people can stay?", de: "Wie viele Personen können übernachten?" },
+    a: {
+      cs: "Až 15. Dům máte jen pro sebe, nesdílíte ho s dalšími hosty.",
+      en: "Up to 15. You have the house to yourselves, no other guests.",
+      de: "Bis 15. Das Haus haben nur Sie, keine weiteren Gäste.",
+    },
+  },
+  {
+    q: { cs: "Je dům nekuřácký?", en: "Is the house non-smoking?", de: "Ist das Haus Nichtraucher?" },
+    a: {
+      cs: "Ano. Topení je elektrickými radiátory a kamny na dřevo.",
+      en: "Yes. Heating is by electric radiators and a wood stove.",
+      de: "Ja. Heizung über Elektroheizkörper und Holzofen.",
+    },
+  },
+  {
+    q: { cs: "Můžeme přijet se psem?", en: "Can we bring a dog?", de: "Dürfen wir einen Hund mitbringen?" },
+    a: {
+      cs: "Ano, psi jsou povolení. Poplatek může být, domluvte se před rezervací.",
+      en: "Yes, pets are allowed. A fee may apply; arrange before booking.",
+      de: "Ja, Haustiere sind erlaubt. Gebühr möglich; vor der Buchung absprechen.",
+    },
+  },
+  {
+    q: { cs: "Jak daleko je voda?", en: "How far is the water?", de: "Wie weit ist das Wasser?" },
+    a: {
+      cs: "K Novomlýnským nádržím asi 500 m.",
+      en: "About 500 m to the Nové Mlýny reservoirs.",
+      de: "Etwa 500 m zu den Stauseen Nové Mlýny.",
+    },
+  },
+];
+
+const cs = {
+  nav: {
+    house: "Dům",
+    gallery: "Fotografie",
+    booking: "Rezervace",
+    reviews: "Recenze",
+    faq: "FAQ",
+    location: "Lokalita",
+    contact: "Kontakt",
+    call: "Zavolat",
+    openMenu: "Otevřít menu",
+    closeMenu: "Zavřít menu",
+    ariaNav: "Hlavní navigace",
+    ariaLang: "Výběr jazyka",
+  },
+  hero: {
+    eyebrow: "Pasohlávky 70",
+    title: "Celý dům u Nových Mlýnů\naž pro 15 osob",
+    sentence:
+      "Pronajímáte si dům sami, bez dalších hostů. K jezeru je to asi pět minut pěšky.",
+    ctaPrevio: "Zkontrolovat termín",
+    ctaCall: "Zavolat",
+    facts: ["4 ložnice, 3 koupelny", "Rezervace napřímo", "9,0 na Booking.com"],
+  },
+  house: {
+    title: "Co v domě je",
+    intro: "Kuchyň, obývák, herna, čtyři ložnice, tři koupelny a oplocená zahrada.",
+    note: "Nekuřácký dům. Topení radiátory a kamny na dřevo.",
+    prev: "Předchozí",
+    next: "Další",
+  },
+  gallery: {
+    title: "Fotografie",
+    subtitle: "Kliknutím otevřete všechny snímky.",
+    showAll: "Všechny fotky",
+    openLabel: "Zvětšit fotku",
+    close: "Zavřít",
+    prev: "Předchozí",
+    next: "Další",
+  },
+  process: {
+    title: "Jak probíhá rezervace",
+    subtitle: "Ceny jsou v Previu. Na webu je nemáme.",
+    cta: "Zkontrolovat termín a cenu",
+  },
+  conditions: {
+    title: "Podmínky pobytu",
+    subtitle: "Základní pravidla. Detaily uvidíte i při rezervaci.",
+  },
+  direct: {
+    title: "Rezervace napřímo",
+    intro: "Termín a cenu uvidíte v Previu. Nebo zavolejte a domluvíte se rovnou s námi.",
+    points: [
+      {
+        lead: "Bez zprostředkovatele",
+        text: "Rezervujete u nás, ne přes Booking.",
+      },
+      {
+        lead: "Domluva s majiteli",
+        text: "Příjezd, počet lidí i detaily vyřešíte telefonicky.",
+      },
+      {
+        lead: "Rychlá odpověď",
+        text: "Na zprávy odpovídáme obvykle během dne.",
+      },
+    ],
+    cta: "Zkontrolovat termín a cenu",
+  },
+  reviews: {
+    title: "Co píšou hosté",
+    scoreCaption: "Booking.com",
+    reviewCountLabel: "6 hodnocení",
+    ctaPrevio: "Zkontrolovat termín a cenu",
+    ctaBooking: "Recenze na Booking.com",
+  },
+  faq: {
+    title: "Časté otázky",
+    subtitle: "Parkování, kapacita, psi, vzdálenost k vodě.",
+  },
+  location: {
+    title: "Lokalita",
+    intro: "Pasohlávky 70. Dům stojí u Novomlýnských nádrží, pod Pálavou.",
+    distancesTitle: "Vzdálenosti",
+    mapTitle: "Mapa Pasohlávky 70",
+    mapOpen: "Otevřít v Mapách",
+  },
+  contact: {
+    title: "Kontakt",
+    intro: "Zavolejte, napište e-mail, nebo pošlete krátkou poptávku níže.",
+    phoneLabel: "Telefon",
+    phoneSecondaryLabel: "Druhý telefon",
+    emailLabel: "E-mail",
+    whatsappLabel: "WhatsApp",
+    addressLabel: "Adresa",
+    formTitle: "Poptávka termínu",
+    form: {
+      name: "Jméno",
+      contact: "Telefon nebo e-mail",
+      arrival: "Příjezd",
+      departure: "Odjezd",
+      guests: "Počet osob (max. 15)",
+      message: "Poznámka",
+      gdpr: "Souhlasím se zpracováním osobních údajů kvůli vyřízení poptávky.",
+      gdprLink: "Zásady ochrany osobních údajů",
+      submit: "Odeslat poptávku",
+      sending: "Odesílám...",
+      success: "Díky, poptávka je odeslaná. Ozveme se.",
+      errorValidation: "Doplňte jméno, kontakt, termín, počet osob a souhlas.",
+      errorDate: "Odjezd musí být po příjezdu.",
+      errorSend: "Poptávku se nepodařilo odeslat. Zavolejte na",
+    },
+  },
+  sticky: {
+    call: "Zavolat",
+    book: "Termíny",
+  },
+  footer: {
+    description:
+      "Celý dům v Pasohlávkách u Nových Mlýnů až pro 15 osob. Čtyři ložnice, herna, oplocená zahrada.",
+    rights: "© 2026 Ubytování u Holoubka",
+    madeBy: "Web vytvořil Simon Vilášek",
+    madeByUrl: "https://simivilasek.cz",
+    privacy: "Ochrana osobních údajů",
+    operator: "Provozovatel",
+  },
+  privacy: {
+    title: "Ochrana osobních údajů",
+    updated: "Aktualizováno 6. 12. 2026",
+    intro:
+      "Tyto zásady popisují, jak Ubytování u Holoubka zpracovává osobní údaje při poptávce termínu a komunikaci s hosty.",
+    controllerTitle: "Správce údajů",
+    purposeTitle: "Účel zpracování",
+    purposeBody:
+      "Údaje z poptávkového formuláře (jméno, kontakt, termín, počet osob, poznámka) používáme jen k odpovědi na poptávku a případné přípravě rezervace.",
+    legalTitle: "Právní základ",
+    legalBody:
+      "Zpracování stojí na vašem souhlasu (zaškrtnutí ve formuláři) a na oprávněném zájmu vyřídit poptávku.",
+    retentionTitle: "Doba uchování",
+    retentionBody:
+      "Údaje z nevyřízené poptávky mažeme nejpozději do 12 měsíců od poslední komunikace, pokud nevznikne smlouva o ubytování. U rezervace uchováváme údaje po dobu vyžadovanou účetními a daňovými předpisy.",
+    rightsTitle: "Vaše práva",
+    rightsBody:
+      "Máte právo na přístup, opravu, výmaz, omezení zpracování a odvolání souhlasu. Napište na e-mail níže. Stížnost můžete podat u Úřadu pro ochranu osobních údajů.",
+    contactTitle: "Kontakt",
+    back: "Zpět na úvod",
+  },
+};
+
+export type Dictionary = typeof cs;
+
+const en: Dictionary = {
+  nav: {
+    house: "House",
+    gallery: "Photos",
+    booking: "Booking",
+    reviews: "Reviews",
+    faq: "FAQ",
+    location: "Location",
+    contact: "Contact",
+    call: "Call",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    ariaNav: "Main navigation",
+    ariaLang: "Language",
+  },
+  hero: {
+    eyebrow: "Pasohlávky 70",
+    title: "Whole house by Nové Mlýny\nfor up to 15 guests",
+    sentence:
+      "You have the house to yourselves, no other guests. About a five-minute walk to the lake.",
+    ctaPrevio: "Check availability",
+    ctaCall: "Call",
+    facts: ["4 bedrooms, 3 bathrooms", "Book direct", "9.0 on Booking.com"],
+  },
+  house: {
+    title: "Inside the house",
+    intro: "Kitchen, living room, game room, four bedrooms, three bathrooms and a fenced garden.",
+    note: "Non-smoking. Heating by radiators and a wood stove.",
+    prev: "Previous",
+    next: "Next",
+  },
+  gallery: {
+    title: "Photos",
+    subtitle: "Click to open all photos.",
+    showAll: "All photos",
+    openLabel: "Enlarge photo",
+    close: "Close",
+    prev: "Previous",
+    next: "Next",
+  },
+  process: {
+    title: "How booking works",
+    subtitle: "Prices are in Previo. We do not list them on this website.",
+    cta: "Check dates and price",
+  },
+  conditions: {
+    title: "Stay conditions",
+    subtitle: "The basics. We confirm details when you book.",
+  },
+  direct: {
+    title: "Book directly",
+    intro: "See dates and price in Previo. Or call and deal with us directly.",
+    points: [
+      {
+        lead: "No middleman",
+        text: "You book with us, not through Booking.",
+      },
+      {
+        lead: "Talk to the owners",
+        text: "Arrival, guest count and details by phone.",
+      },
+      {
+        lead: "We reply quickly",
+        text: "We usually answer the same day.",
+      },
+    ],
+    cta: "Check dates and price",
+  },
+  reviews: {
+    title: "What guests say",
+    scoreCaption: "on Booking.com",
+    reviewCountLabel: "6 reviews",
+    ctaPrevio: "Check dates and price",
+    ctaBooking: "Reviews on Booking.com",
+  },
+  faq: {
+    title: "FAQ",
+    subtitle: "Short answers about parking, capacity and the area.",
+  },
+  location: {
+    title: "Location",
+    intro: "Pasohlávky 70, South Moravia. The house sits by the Nové Mlýny reservoirs under Pálava.",
+    distancesTitle: "Distances",
+    mapTitle: "Map of Pasohlávky 70",
+    mapOpen: "Open in Maps",
+  },
+  contact: {
+    title: "Contact",
+    intro: "Easiest is to call. Or email / send a short enquiry below.",
+    phoneLabel: "Phone",
+    phoneSecondaryLabel: "Second phone",
+    emailLabel: "Email",
+    whatsappLabel: "WhatsApp",
+    addressLabel: "Address",
+    formTitle: "Ask about dates",
+    form: {
+      name: "Name",
+      contact: "Phone or email",
+      arrival: "Arrival",
+      departure: "Departure",
+      guests: "Guests (max. 15)",
+      message: "Note",
+      gdpr: "I agree to personal data being processed to handle this enquiry.",
+      gdprLink: "Privacy policy",
+      submit: "Send enquiry",
+      sending: "Sending...",
+      success: "Thanks, enquiry sent. We will get back to you.",
+      errorValidation: "Add name, contact, dates, guests and consent.",
+      errorDate: "Departure must be after arrival.",
+      errorSend: "Could not send the enquiry. Please call",
+    },
+  },
+  sticky: {
+    call: "Call",
+    book: "Dates",
+  },
+  footer: {
+    description:
+      "Whole house in Pasohlávky by Nové Mlýny for up to 15 guests. Four bedrooms, game room, fenced garden.",
+    rights: "© 2026 Ubytování u Holoubka",
+    madeBy: "Website by Simon Vilášek",
+    madeByUrl: "https://simivilasek.cz",
+    privacy: "Privacy policy",
+    operator: "Operator",
+  },
+  privacy: cs.privacy,
+};
+
+const de: Dictionary = {
+  nav: {
+    house: "Haus",
+    gallery: "Fotos",
+    booking: "Buchung",
+    reviews: "Bewertungen",
+    faq: "FAQ",
+    location: "Lage",
+    contact: "Kontakt",
+    call: "Anrufen",
+    openMenu: "Menü öffnen",
+    closeMenu: "Menü schließen",
+    ariaNav: "Hauptnavigation",
+    ariaLang: "Sprache",
+  },
+  hero: {
+    eyebrow: "Pasohlávky 70",
+    title: "Ganzes Haus an den Nové Mlýny\nfür bis zu 15 Personen",
+    sentence:
+      "Sie mieten das gesamte Haus ohne weitere Gäste, nur 5 Minuten zu Fuß zum Wasser.",
+    ctaPrevio: "Freie Termine und Preis anzeigen",
+    ctaCall: "Anrufen",
+    facts: [
+      "4 Schlafzimmer, 3 Bäder",
+      "Ohne Booking-Gebühren",
+      "9,0/10 auf Booking.com",
+    ],
+  },
+  house: {
+    title: "Was Sie im Haus finden",
+    intro: "Das ganze Haus für eine Gruppe. Küche, Wohnzimmer, Spielzimmer, Schlafzimmer, Bäder und Garten.",
+    note: "Nichtraucherhaus. Heizung über Elektroheizkörper und Holzofen.",
+    prev: "Zurück",
+    next: "Weiter",
+  },
+  gallery: {
+    title: "Fotos",
+    subtitle: "Klicken Sie auf ein Foto, um alle Bilder zu öffnen.",
+    showAll: "Alle Fotos anzeigen",
+    openLabel: "Foto vergrößern",
+    close: "Schließen",
+    prev: "Zurück",
+    next: "Weiter",
+  },
+  process: {
+    title: "So funktioniert die Buchung",
+    subtitle: "Termine und Preis prüfen Sie in Previo. Auf dieser Website gibt es keine Preistabelle.",
+    cta: "Freie Termine und Preis anzeigen",
+  },
+  conditions: {
+    title: "Aufenthaltsbedingungen",
+    subtitle: "Grundregeln. Fehlende Angaben ergänzt der Eigentümer.",
+  },
+  direct: {
+    title: "Direkt buchen",
+    intro: "Termin und Preis sehen Sie in Previo. Oder rufen Sie an und sprechen direkt mit uns.",
+    points: [
+      {
+        lead: "Ohne Vermittler",
+        text: "Sie buchen bei uns, nicht über Booking.",
+      },
+      {
+        lead: "Absprache mit den Eigentümern",
+        text: "Anreise, Personenzahl und Details per Telefon.",
+      },
+      {
+        lead: "Schnelle Antwort",
+        text: "Wir antworten meist noch am selben Tag.",
+      },
+    ],
+    cta: "Termin und Preis prüfen",
+  },
+  reviews: {
+    title: "Was Gäste schreiben",
+    scoreCaption: "auf Booking.com",
+    reviewCountLabel: "6 Bewertungen",
+    ctaPrevio: "Termin und Preis prüfen",
+    ctaBooking: "Bewertungen auf Booking.com",
+  },
+  faq: {
+    title: "Häufige Fragen",
+    subtitle: "Kurze Antworten zu Parken, Kapazität und Umgebung.",
+  },
+  location: {
+    title: "Lage",
+    intro: "Pasohlávky 70, Südmähren. Das Haus liegt an den Stauseen Nové Mlýny unterhalb der Pálava.",
+    distancesTitle: "Entfernungen",
+    mapTitle: "Karte Pasohlávky 70",
+    mapOpen: "In Karten öffnen",
+  },
+  contact: {
+    title: "Kontakt",
+    intro: "Rufen Sie an, schreiben Sie eine E-Mail oder senden Sie eine kurze Anfrage.",
+    phoneLabel: "Telefon",
+    phoneSecondaryLabel: "Zweites Telefon",
+    emailLabel: "E-Mail",
+    whatsappLabel: "WhatsApp",
+    addressLabel: "Adresse",
+    formTitle: "Terminanfrage",
+    form: {
+      name: "Name",
+      contact: "Telefon oder E-Mail",
+      arrival: "Anreise",
+      departure: "Abreise",
+      guests: "Personen (max. 15)",
+      message: "Notiz",
+      gdpr: "Ich stimme der Verarbeitung personenbezogener Daten zur Bearbeitung dieser Anfrage zu.",
+      gdprLink: "Datenschutzerklärung",
+      submit: "Anfrage senden",
+      sending: "Wird gesendet...",
+      success: "Danke, Ihre Anfrage wurde gesendet.",
+      errorValidation: "Bitte Name, Kontakt, Termin, Personenzahl und Einwilligung ausfüllen.",
+      errorDate: "Das Abreisedatum muss nach dem Anreisedatum liegen.",
+      errorSend: "Anfrage konnte nicht gesendet werden. Bitte rufen Sie an unter",
+    },
+  },
+  sticky: {
+    call: "Anrufen",
+    book: "Termine",
+  },
+  footer: {
+    description:
+      "Ganzes Haus in Pasohlávky an den Nové Mlýny für bis zu 15 Personen. Vier Schlafzimmer, Spielzimmer, eingezäunter Garten.",
+    rights: "© 2026 Ubytování u Holoubka",
+    madeBy: "Website von Simon Vilášek",
+    madeByUrl: "https://simivilasek.cz",
+    privacy: "Datenschutz",
+    operator: "Betreiber",
+  },
+  privacy: cs.privacy,
+};
+
+export const dictionaries: Record<Locale, Dictionary> = { cs };
+
+export function getDict(_locale: Locale = "cs"): Dictionary {
+  return cs;
+}
+
+export function buildLodgingJsonLd(locale: Locale) {
+  const t = getDict(locale);
+  const pageUrl = `${SITE_URL}${homeRoutes[locale]}`;
+
+  const lodging = {
+    "@type": "LodgingBusiness" as const,
+    "@id": `${pageUrl}#lodging`,
+    name: SITE_NAME,
+    description: t.footer.description,
+    url: pageUrl,
+    telephone: PHONE_LABEL,
+    email: EMAIL,
+    image: [`${SITE_URL}/foto/exterier-dum.jpg`],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: ADDRESS_STREET,
+      addressLocality: ADDRESS_CITY,
+      postalCode: ADDRESS_POSTAL,
+      addressCountry: "CZ",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: GEO.lat,
+      longitude: GEO.lng,
+    },
+    numberOfRooms: BEDROOMS_COUNT,
+    maximumAttendeeCapacity: MAX_GUESTS,
+    petsAllowed: true,
+    smokingAllowed: false,
+    checkinTime: "15:00",
+    checkoutTime: "11:30",
+    priceRange: "$$",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: 9.0,
+      reviewCount: BOOKING_REVIEW_COUNT,
+      bestRating: 10,
+      worstRating: 1,
+    },
+    amenityFeature: [
+      { "@type": "LocationFeatureSpecification", name: "Parkování", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Herna", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Zahrada", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Wi-Fi", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Kuchyň", value: true },
+    ],
+    availableLanguage: ["cs", "en", "de"],
+    sameAs: [BOOKING_URL, PREVIO_URL],
+  };
+
+  const website = {
+    "@type": "WebSite" as const,
+    "@id": `${pageUrl}#website`,
+    name: SITE_NAME,
+    url: pageUrl,
+    inLanguage: "cs-CZ",
+    publisher: { "@id": `${pageUrl}#lodging` },
+  };
+
+  const faqPage = {
+    "@type": "FAQPage" as const,
+    "@id": `${pageUrl}#faq`,
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      "@type": "Question",
+      name: item.q[locale],
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a[locale],
+      },
+    })),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [website, lodging, faqPage],
+  };
+}

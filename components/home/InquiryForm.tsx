@@ -1,0 +1,226 @@
+"use client";
+
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import {
+  EMAIL,
+  getDict,
+  MAX_GUESTS,
+  PHONE_HREF,
+  PHONE_LABEL,
+  PRIVACY_PATH,
+} from "@/lib/content";
+import { withBase } from "@/lib/paths";
+import type { Locale } from "@/lib/site";
+
+type Status = "idle" | "sending" | "success" | "validation" | "dateError" | "sendError";
+
+function buildMailto(fields: {
+  name: string;
+  contact: string;
+  arrival: string;
+  departure: string;
+  guests: number;
+  message: string;
+}) {
+  const subject = `Poptávka U Holoubka: ${fields.arrival} - ${fields.departure} (${fields.guests} os.)`;
+  const body = [
+    `Jméno: ${fields.name}`,
+    `Kontakt: ${fields.contact}`,
+    `Příjezd: ${fields.arrival}`,
+    `Odjezd: ${fields.departure}`,
+    `Počet osob: ${fields.guests}`,
+    fields.message ? `Poznámka: ${fields.message}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function InquiryForm({ locale }: { locale: Locale }) {
+  const t = getDict(locale);
+  const f = t.contact.form;
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+
+    if (String(data.get("website") ?? "").trim()) {
+      setStatus("success");
+      form.reset();
+      return;
+    }
+
+    const name = String(data.get("name") ?? "").trim();
+    const contact = String(data.get("contact") ?? "").trim();
+    const arrival = String(data.get("arrival") ?? "").trim();
+    const departure = String(data.get("departure") ?? "").trim();
+    const guests = Number(data.get("guests") ?? 0);
+    const message = String(data.get("message") ?? "").trim();
+    const gdpr = data.get("gdpr") === "on";
+
+    if (
+      !name ||
+      !contact ||
+      !arrival ||
+      !departure ||
+      !guests ||
+      guests < 1 ||
+      guests > MAX_GUESTS ||
+      !gdpr
+    ) {
+      setStatus("validation");
+      return;
+    }
+
+    if (departure <= arrival) {
+      setStatus("dateError");
+      return;
+    }
+
+    const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+    const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim();
+    const payload = { name, contact, arrival, departure, guests, message, locale };
+
+    setStatus("sending");
+
+    try {
+      if (web3Key) {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `Poptávka Ubytování u Holoubka: ${arrival} - ${departure} (${guests} os.)`,
+            from_name: name,
+            ...payload,
+            botcheck: "",
+          }),
+        });
+        const json = (await res.json()) as { success?: boolean };
+        if (!res.ok || !json.success) throw new Error("Web3Forms failed");
+      } else if (endpoint) {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      } else {
+        window.location.href = buildMailto(payload);
+      }
+
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("sendError");
+    }
+  }
+
+  const labelClass = "block text-[12px] font-semibold tracking-[0.04em] text-mid uppercase";
+  const inputClass =
+    "mt-2 w-full rounded-[6px] border border-line bg-bg px-3.5 py-3 text-[16px] text-ink outline-none transition-[border-color,box-shadow] focus:border-accent focus:shadow-[0_0_0_3px_rgba(36,77,54,0.12)] sm:text-[15px]";
+
+  return (
+    <form id="poptavka" onSubmit={onSubmit} className="space-y-5" noValidate>
+      <div className="sr-only" aria-hidden="true">
+        <label>
+          Website
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <label className={labelClass}>
+          {f.name}
+          <input type="text" name="name" required autoComplete="name" className={inputClass} />
+        </label>
+        <label className={labelClass}>
+          {f.contact}
+          <input
+            type="text"
+            name="contact"
+            required
+            autoComplete="tel"
+            inputMode="email"
+            className={inputClass}
+          />
+        </label>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+        <label className={labelClass}>
+          {f.arrival}
+          <input type="date" name="arrival" required className={inputClass} />
+        </label>
+        <label className={labelClass}>
+          {f.departure}
+          <input type="date" name="departure" required className={inputClass} />
+        </label>
+        <label className={labelClass}>
+          {f.guests}
+          <input
+            type="number"
+            name="guests"
+            min={1}
+            max={MAX_GUESTS}
+            defaultValue={8}
+            required
+            className={inputClass}
+          />
+        </label>
+      </div>
+
+      <label className={labelClass}>
+        {f.message}
+        <textarea name="message" rows={4} className={`${inputClass} min-h-[7rem] resize-y`} />
+      </label>
+
+      <label className="flex items-start gap-3 text-[14px] leading-snug text-mid">
+        <input
+          type="checkbox"
+          name="gdpr"
+          required
+          className="mt-0.5 size-4 shrink-0 accent-[var(--color-accent)]"
+        />
+        <span>
+          {f.gdpr}{" "}
+          <Link
+            href={withBase(PRIVACY_PATH)}
+            className="font-semibold text-accent underline-offset-2 hover:underline"
+          >
+            {f.gdprLink}
+          </Link>
+        </span>
+      </label>
+
+      <div aria-live="polite" className="text-[14px]">
+        {status === "success" ? <p className="font-medium text-accent">{f.success}</p> : null}
+        {status === "validation" ? <p className="text-red-700">{f.errorValidation}</p> : null}
+        {status === "dateError" ? <p className="text-red-700">{f.errorDate}</p> : null}
+        {status === "sendError" ? (
+          <p className="text-red-700">
+            {f.errorSend}{" "}
+            <a href={PHONE_HREF} className="font-semibold underline">
+              {PHONE_LABEL}
+            </a>
+            .
+          </p>
+        ) : null}
+      </div>
+
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-[6px] bg-accent px-[22px] py-[14px] text-[15px] font-semibold text-white transition-colors hover:bg-accent-lt disabled:opacity-60 sm:w-auto"
+      >
+        {status === "sending" ? f.sending : f.submit}
+      </button>
+    </form>
+  );
+}
