@@ -4,7 +4,7 @@ import { basePath } from "@/lib/paths";
 /** Produkční URL (GH Pages project site, dokud není vlastní doména). */
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://simivilasek-ship-it.github.io/u-holoubka";
+  "https://simivilasek-ship-it.github.io/u-holoubka"; // repo slug = hyphen
 export const SITE_NAME = "Ubytování u Holoubka";
 
 export const locales = ["cs"] as const;

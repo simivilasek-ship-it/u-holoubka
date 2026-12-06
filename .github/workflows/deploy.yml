@@ -32,7 +32,7 @@ jobs:
 
       - name: Build static export
         env:
-          # GitHub Pages project URL: /u_holoubka (CUSTOM_DOMAIN=false).
+          # GitHub Pages project URL: /u-holoubka (CUSTOM_DOMAIN=false).
           # Vlastni domena: CUSTOM_DOMAIN=true a pridej public/CNAME.
           CUSTOM_DOMAIN: "false"
           NEXT_PUBLIC_SITE_URL: "https://simivilasek-ship-it.github.io/u-holoubka"
