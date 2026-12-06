@@ -2,9 +2,9 @@
 
 ## Už připraveno v repu
 
-- [x] `SITE_URL` = `https://ubytovaniuholoubka.cz`
-- [x] `public/CNAME` pro GitHub Pages
-- [x] Deploy workflow s `CUSTOM_DOMAIN=true`
+- [x] `SITE_URL` = GitHub Pages URL (`NEXT_PUBLIC_SITE_URL`)
+- [x] Deploy workflow s `CUSTOM_DOMAIN=false` (basePath `/u-holoubka`)
+- [ ] Až bude vlastní doména: `CUSTOM_DOMAIN=true` + `public/CNAME` + DNS
 - [x] Secrets slots: Web3Forms, Form endpoint, Google verification
 - [x] `sitemap.xml` včetně `/ochrana-udaju/`
 - [x] Production build ověřen (`CUSTOM_DOMAIN=true npm run build`)

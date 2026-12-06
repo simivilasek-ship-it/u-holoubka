@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { basePath } from "@/lib/paths";
 
-export const SITE_URL = "https://ubytovaniuholoubka.cz";
+/** Produkční URL (GH Pages project site, dokud není vlastní doména). */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://simivilasek-ship-it.github.io/u-holoubka";
 export const SITE_NAME = "Ubytování u Holoubka";
 
 export const locales = ["cs"] as const;
@@ -18,7 +22,8 @@ const metaCopy = {
 };
 
 export function sectionHref(_locale: Locale, id: string): string {
-  return `/#${id}`;
+  const root = basePath || "";
+  return `${root}/#${id}`;
 }
 
 export function buildSiteMetadata(_locale: Locale = "cs"): Metadata {
@@ -74,10 +79,10 @@ export function buildSiteMetadata(_locale: Locale = "cs"): Metadata {
     },
     icons: {
       icon: [
-        { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-        { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+        { url: `${basePath}/icons/favicon-16x16.png`, sizes: "16x16", type: "image/png" },
+        { url: `${basePath}/icons/favicon-32x32.png`, sizes: "32x32", type: "image/png" },
       ],
-      apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+      apple: [{ url: `${basePath}/icons/apple-touch-icon.png`, sizes: "180x180" }],
     },
     ...(verificationId
       ? { verification: { google: verificationId } }

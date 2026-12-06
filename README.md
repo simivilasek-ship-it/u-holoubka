@@ -26,11 +26,11 @@ V CI nastavte GitHub Secrets se stejnými názvy (viz `.github/workflows/deploy.
 
 ## Doména a Search Console
 
-- Kanonická doména v kódu: `https://ubytovaniuholoubka.cz` (`lib/site.ts`, `public/CNAME`)
-- Deploy workflow staví s `CUSTOM_DOMAIN=true` (bez `/u_holoubka` prefixu)
-- V DNS u registrátora nastavte A/AAAA nebo CNAME na GitHub Pages
-- Search Console: přidejte property, získejte verification string → secret `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` → znovu deploy
-- Po indexaci odešlete sitemap: `https://ubytovaniuholoubka.cz/sitemap.xml`
+- Aktuální Pages URL: https://simivilasek-ship-it.github.io/u-holoubka/
+- Deploy staví s `CUSTOM_DOMAIN=false` → `basePath=/u_holoubka` (nutné pro project site)
+- Vlastní doména později: `CUSTOM_DOMAIN=true`, `public/CNAME`, DNS u registrátora, `NEXT_PUBLIC_SITE_URL`
+- Search Console: verification → secret `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` → znovu deploy
+- Sitemap: `https://simivilasek-ship-it.github.io/u-holoubka/sitemap.xml`
 
 ## Obsah
 

@@ -32,8 +32,10 @@ jobs:
 
       - name: Build static export
         env:
-          # false = github.io/u_holoubka. true = vlastni domena bez /u_holoubka.
-          CUSTOM_DOMAIN: "true"
+          # GitHub Pages project URL: /u_holoubka (CUSTOM_DOMAIN=false).
+          # Vlastni domena: CUSTOM_DOMAIN=true a pridej public/CNAME.
+          CUSTOM_DOMAIN: "false"
+          NEXT_PUBLIC_SITE_URL: "https://simivilasek-ship-it.github.io/u-holoubka"
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.NEXT_PUBLIC_WEB3FORMS_KEY }}
           NEXT_PUBLIC_FORM_ENDPOINT: ${{ secrets.NEXT_PUBLIC_FORM_ENDPOINT }}
           NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
