@@ -3,7 +3,9 @@
 ## Hotovo (ověřeno z Booking.com / veřejných zdrojů)
 - Počet recenzí: **6** (hodnocení 9,0)
 - Booking URL: https://www.booking.com/hotel/cz/ubytovani-u-holoubka.cs.html
-- Check-in 15:00–18:00, check-out do 11:30
+- Check-in od 15:00, check-out do 10:00 (většinou dle domluvy)
+- Telefon: +420 606 755 594
+- 15 lůžek, sauna v domě
 - Psi povolení (poplatek možný)
 - Kauce 5 000 Kč převodem
 - Platba: dle rezervace + hotovost na místě

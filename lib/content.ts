@@ -13,9 +13,8 @@ export const ADDRESS_POSTAL = "691 22";
 export const ADDRESS_FULL = "Pasohlávky 70, 691 22 Pasohlávky";
 export const ADDRESS_REGION = { cs: "jižní Morava", en: "South Moravia", de: "Südmähren" };
 
-export const PHONE_LABEL = "+420 737 423 496";
-export const PHONE_HREF = "tel:+420737423496";
-// Existujici druhy telefon z predchozich podkladu webu
+export const PHONE_LABEL = "+420 606 755 594";
+export const PHONE_HREF = "tel:+420606755594";
 export const PHONE_SECONDARY_LABEL = "+420 775 191 239";
 export const PHONE_SECONDARY_HREF = "tel:+420775191239";
 
@@ -44,7 +43,7 @@ export const GOOGLE_MAPS_EMBED_URL =
 export const BOOKING_URL = "https://www.booking.com/hotel/cz/ubytovani-u-holoubka.cs.html";
 
 /** Stejné jako hlavní telefon (WhatsApp). */
-export const WHATSAPP_NUMBER = "420737423496";
+export const WHATSAPP_NUMBER = "420606755594";
 export function whatsappHref(_locale: Locale = "cs") {
   const text = "Dobrý den, chtěl(a) bych ověřit termín u Holoubka.";
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -53,8 +52,9 @@ export function whatsappHref(_locale: Locale = "cs") {
 /** Provozovatel. IČO doplní majitelka, až bude k dispozici. */
 export const OPERATOR_NAME = "Soukromý provozovatel";
 export const OPERATOR_ICO = "";
-export const CHECK_IN = "15:00-18:00";
-export const CHECK_OUT = "do 11:30";
+export const CHECK_IN = "od 15:00";
+export const CHECK_OUT = "do 10:00";
+export const BEDS_COUNT = 15;
 export const DAMAGE_DEPOSIT = "5 000 Kč";
 export const PRIVACY_PATH = "/ochrana-udaju/";
 
@@ -313,9 +313,9 @@ export const COVERFLOW_CARDS: Array<{ id: string; photoId: string; name: L }> = 
 export const HOUSE_FACTS_ROW: Array<{ value: string; label: L }> = [
   { value: "250 m²", label: { cs: "plocha", en: "area", de: "Fläche" } },
   { value: "4", label: { cs: "ložnice", en: "bedrooms", de: "Schlafzimmer" } },
-  { value: "15", label: { cs: "osob", en: "guests", de: "Personen" } },
+  { value: "15", label: { cs: "lůžek", en: "beds", de: "Betten" } },
   { value: "3", label: { cs: "koupelny", en: "bathrooms", de: "Bäder" } },
-  { value: "4", label: { cs: "parkovací místa", en: "parking spaces", de: "Parkplätze" } },
+  { value: "ano", label: { cs: "sauna", en: "sauna", de: "Sauna" } },
 ];
 
 export const PROCESS_STEPS: Array<{ title: L; text: L }> = [
@@ -350,9 +350,9 @@ export const PROCESS_STEPS: Array<{ title: L; text: L }> = [
       de: "Anreise",
     },
     text: {
-      cs: "Check-in od 15:00 do 18:00. Předání klíčů domluvíme předem.",
-      en: "Check-in from 15:00 to 18:00. We arrange key handover beforehand.",
-      de: "Check-in von 15:00 bis 18:00. Schlüsselübergabe stimmen wir vorher ab.",
+      cs: "Příjezd od 15:00. Ve většině případů dle domluvy.",
+      en: "Arrival from 15:00. Usually flexible by arrangement.",
+      de: "Anreise ab 15:00. Meist nach Absprache flexibel.",
     },
   },
   {
@@ -362,9 +362,9 @@ export const PROCESS_STEPS: Array<{ title: L; text: L }> = [
       de: "Abreise",
     },
     text: {
-      cs: "Check-out do 11:30.",
-      en: "Check-out by 11:30.",
-      de: "Check-out bis 11:30.",
+      cs: "Odjezd do 10:00. Ve většině případů dle domluvy.",
+      en: "Departure by 10:00. Usually flexible by arrangement.",
+      de: "Abreise bis 10:00. Meist nach Absprache flexibel.",
     },
   },
 ];
@@ -381,17 +381,17 @@ export const CONDITIONS_ROWS: Array<{ label: L; value: L; todo?: string }> = [
   {
     label: { cs: "Příjezd", en: "Check-in", de: "Anreise" },
     value: {
-      cs: "15:00-18:00 (čas nahlaste předem)",
-      en: "15:00-18:00 (tell us your time in advance)",
-      de: "15:00-18:00 (Ankunftszeit vorher mitteilen)",
+      cs: "od 15:00 (většinou dle domluvy)",
+      en: "from 15:00 (usually by arrangement)",
+      de: "ab 15:00 (meist nach Absprache)",
     },
   },
   {
     label: { cs: "Odjezd", en: "Check-out", de: "Abreise" },
     value: {
-      cs: "do 11:30",
-      en: "by 11:30",
-      de: "bis 11:30",
+      cs: "do 10:00 (většinou dle domluvy)",
+      en: "by 10:00 (usually by arrangement)",
+      de: "bis 10:00 (meist nach Absprache)",
     },
   },
   {
@@ -532,9 +532,17 @@ export const FAQ_ITEMS: Array<{ q: L; a: L; todo?: string }> = [
   {
     q: { cs: "Kolik lidí smí v domě spát?", en: "How many people can stay?", de: "Wie viele Personen können übernachten?" },
     a: {
-      cs: "Až 15. Dům máte jen pro sebe, nesdílíte ho s dalšími hosty.",
-      en: "Up to 15. You have the house to yourselves, no other guests.",
-      de: "Bis 15. Das Haus haben nur Sie, keine weiteren Gäste.",
+      cs: "15 lůžek. Dům máte jen pro sebe, nesdílíte ho s dalšími hosty.",
+      en: "15 beds. You have the house to yourselves, no other guests.",
+      de: "15 Betten. Das Haus haben nur Sie, keine weiteren Gäste.",
+    },
+  },
+  {
+    q: { cs: "Je v domě sauna?", en: "Is there a sauna?", de: "Gibt es eine Sauna?" },
+    a: {
+      cs: "Ano, sauna je součástí domu.",
+      en: "Yes, the sauna is part of the house.",
+      de: "Ja, die Sauna gehört zum Haus.",
     },
   },
   {
@@ -580,16 +588,16 @@ const cs = {
   },
   hero: {
     eyebrow: "Pasohlávky 70",
-    title: "Celý dům u Nových Mlýnů\naž pro 15 osob",
+    title: "Celý dům u Nových Mlýnů\n15 lůžek",
     sentence:
       "Pronajímáte si dům sami, bez dalších hostů. K jezeru je to asi pět minut pěšky.",
     ctaPrevio: "Zkontrolovat termín",
     ctaCall: "Zavolat",
-    facts: ["4 ložnice, 3 koupelny", "Rezervace napřímo", "9,0 na Booking.com"],
+    facts: ["15 lůžek, 4 ložnice", "Sauna v domě", "9,0 na Booking.com"],
   },
   house: {
     title: "Co v domě je",
-    intro: "Kuchyň, obývák, herna, čtyři ložnice, tři koupelny a oplocená zahrada.",
+    intro: "Kuchyň, obývák, herna, sauna, čtyři ložnice, tři koupelny a oplocená zahrada. 15 lůžek.",
     note: "Nekuřácký dům. Topení radiátory a kamny na dřevo.",
     prev: "Předchozí",
     next: "Další",
@@ -640,7 +648,7 @@ const cs = {
   },
   faq: {
     title: "Časté otázky",
-    subtitle: "Parkování, kapacita, psi, vzdálenost k vodě.",
+    subtitle: "Parkování, lůžka, sauna, psi, vzdálenost k vodě.",
   },
   location: {
     title: "Lokalita",
@@ -681,7 +689,7 @@ const cs = {
   },
   footer: {
     description:
-      "Celý dům v Pasohlávkách u Nových Mlýnů až pro 15 osob. Čtyři ložnice, herna, oplocená zahrada.",
+      "Celý dům v Pasohlávkách u Nových Mlýnů. 15 lůžek, sauna, čtyři ložnice, herna, oplocená zahrada.",
     rights: "© 2026 Ubytování u Holoubka",
     madeBy: "Web vytvořil Simon Vilášek",
     madeByUrl: "https://simivilasek.cz",
@@ -1009,7 +1017,7 @@ export function buildLodgingJsonLd(locale: Locale) {
     petsAllowed: true,
     smokingAllowed: false,
     checkinTime: "15:00",
-    checkoutTime: "11:30",
+    checkoutTime: "10:00",
     priceRange: "$$",
     aggregateRating: {
       "@type": "AggregateRating",
@@ -1021,6 +1029,7 @@ export function buildLodgingJsonLd(locale: Locale) {
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "Parkování", value: true },
       { "@type": "LocationFeatureSpecification", name: "Herna", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Sauna", value: true },
       { "@type": "LocationFeatureSpecification", name: "Zahrada", value: true },
       { "@type": "LocationFeatureSpecification", name: "Wi-Fi", value: true },
       { "@type": "LocationFeatureSpecification", name: "Kuchyň", value: true },

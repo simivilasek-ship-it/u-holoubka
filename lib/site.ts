@@ -15,9 +15,9 @@ export const homeRoutes: Record<Locale, string> = {
 };
 
 const metaCopy = {
-  title: "Ubytování u Holoubka | Celý dům v Pasohlávkách až pro 15 osob",
+  title: "Ubytování u Holoubka | Celý dům v Pasohlávkách, 15 lůžek",
   description:
-    "Celý dům v Pasohlávkách 70 až pro 15 osob. Čtyři ložnice, tři koupelny, herna, oplocená zahrada. Asi 500 m k Novomlýnským nádržím. Hodnocení 9,0 na Booking.com.",
+    "Celý dům v Pasohlávkách 70. 15 lůžek, sauna, čtyři ložnice, tři koupelny, herna, oplocená zahrada. Asi 500 m k Novomlýnským nádržím. Hodnocení 9,0 na Booking.com.",
   ogAlt: "Dům Ubytování u Holoubka v Pasohlávkách",
 };
 
