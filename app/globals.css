@@ -307,7 +307,7 @@
     position: absolute;
     inset: 0 0 0 auto;
     aspect-ratio: auto;
-    width: 65%;
+    width: 62%;
     max-height: none;
     min-height: 0;
     -webkit-mask-image: linear-gradient(
@@ -334,9 +334,9 @@
     display: block;
     top: auto;
     bottom: 0;
-    height: 86%;
+    height: 80%;
     object-fit: cover;
-    object-position: 70% 50%;
+    object-position: 76% 50%;
   }
 
   .hero-shell {
@@ -347,7 +347,7 @@
   }
 
   .hero-copy {
-    width: min(28rem, calc(35vw - 4rem));
+    width: min(28rem, calc(38vw - 4rem));
   }
 
   .hero h1 {
