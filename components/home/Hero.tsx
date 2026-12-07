@@ -16,7 +16,7 @@ export function Hero({ locale }: { locale: Locale }) {
           height={image.height}
           preload
           fetchPriority="high"
-          sizes="(min-width: 1024px) 75vw, 100vw"
+          sizes="(min-width: 1024px) 65vw, 100vw"
           className="hero-photo hero-photo-mobile"
         />
         <Image
@@ -24,7 +24,7 @@ export function Hero({ locale }: { locale: Locale }) {
           alt={image.alt}
           width={image.width}
           height={image.height}
-          sizes="75vw"
+          sizes="65vw"
           className="hero-photo hero-photo-desktop"
         />
       </div>
