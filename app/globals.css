@@ -296,31 +296,33 @@
 
 @media (min-width: 1024px) {
   .hero {
-    min-height: 920px;
+    min-height: 100svh;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    padding-top: 96px;
+    padding-top: var(--nav-h);
   }
 
   .hero-media {
     position: absolute;
     inset: 0 0 0 auto;
     aspect-ratio: auto;
-    width: 50%;
+    width: 74%;
     max-height: none;
     min-height: 0;
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(0, 0, 0, 0.6) 18%,
-      #000 40%
+      rgba(0, 0, 0, 0.4) 14%,
+      rgba(0, 0, 0, 0.85) 32%,
+      #000 48%
     );
     mask-image: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(0, 0, 0, 0.6) 18%,
-      #000 40%
+      rgba(0, 0, 0, 0.4) 14%,
+      rgba(0, 0, 0, 0.85) 32%,
+      #000 48%
     );
   }
 
@@ -330,21 +332,25 @@
 
   .hero-photo-desktop {
     display: block;
+    object-fit: cover;
+    object-position: 60% 50%;
   }
 
   .hero-shell {
-    margin: 0 auto;
-    padding: 56px 24px;
-    transform: translateY(-48px);
+    max-width: none;
+    margin: 0;
+    padding: 28px 24px 40px max(28px, calc((100vw - var(--content-max)) / 2 + 24px));
+    transform: none;
   }
 
   .hero-copy {
-    width: 46%;
+    width: min(22rem, 28vw);
   }
 
   .hero h1 {
-    font-size: clamp(2.25rem, 4.4vw, 3.625rem);
+    font-size: clamp(1.85rem, 2.45vw, 2.45rem);
     line-height: 1.12;
+    max-width: 11em;
   }
 
   .hero-kicker {
@@ -361,7 +367,7 @@
     width: auto;
     max-width: 100%;
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
     margin-top: 24px;
   }
