@@ -97,6 +97,15 @@ const RAW_PHOTOS: RawPhoto[] = [
     },
   },
   {
+    id: "dron-dum-2",
+    label: { cs: "dům ze vzduchu", en: "house from above", de: "Haus von oben" },
+    alt: {
+      cs: "Letecký pohled na dům Ubytování u Holoubka v Pasohlávkách, bílá fasáda a červená střecha",
+      en: "Aerial view of the Ubytování u Holoubka house in Pasohlávky, white walls and a red roof",
+      de: "Luftaufnahme des Hauses Ubytování u Holoubka in Pasohlávky, weiße Fassade und rotes Dach",
+    },
+  },
+  {
     id: "holub-v-okne",
     label: { cs: "holub v okně", en: "dove in the window", de: "Taube im Fenster" },
     alt: {
@@ -303,15 +312,15 @@ export function getGalleryImages(locale: Locale): PhotoItem[] {
 }
 
 /**
- * Jediná cesta k fotce v úvodu. Až bude snímek z dronu, vyměňte jen tento soubor
- * a rozměr v lib/image-sizes.ts. Teď zůstává stávající průčelí domu.
+ * Jediná cesta k fotce v úvodu. Rozměr je v lib/image-sizes.ts.
+ * Snímek z dronu je asi 1000 px — soubor nezvětšovat.
  */
-export const HERO_IMAGE_PATH = "/foto/exterier-dum.jpg";
+export const HERO_IMAGE_PATH = "/foto/dron-dum.jpg";
 
 const HERO_IMAGE_ALT: L = {
-  cs: "Průčelí domu Ubytování u Holoubka v Pasohlávkách se zelenými okny a oblouky",
-  en: "Front view of Ubytování u Holoubka house in Pasohlávky with arches and green window frames",
-  de: "Vorderansicht des Hauses Ubytování u Holoubka in Pasohlávky mit Bögen und grünen Fenstern",
+  cs: "Letecký pohled na dům Ubytování u Holoubka v Pasohlávkách, v pozadí vesnice a obloha",
+  en: "Aerial view of the Ubytování u Holoubka house in Pasohlávky, with the village and sky behind",
+  de: "Luftaufnahme des Hauses Ubytování u Holoubka in Pasohlávky, im Hintergrund Dorf und Himmel",
 };
 
 export function getHeroImage(locale: Locale) {

@@ -1,5 +1,7 @@
 /** Skutecne rozmery fotek ve slozce public/foto/ (px). */
 export const imageSizes: Record<string, { width: number; height: number }> = {
+  "/foto/dron-dum.jpg": { width: 1000, height: 564 },
+  "/foto/dron-dum-2.jpg": { width: 1024, height: 707 },
   "/foto/exterier-dum.jpg": { width: 2000, height: 1355 },
   "/foto/hero-pasohlavky-leto.jpg": { width: 2400, height: 1626 },
   "/foto/holub-v-okne.jpg": { width: 682, height: 1024 },
