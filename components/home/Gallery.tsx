@@ -59,7 +59,9 @@ export function Gallery({ locale }: { locale: Locale }) {
                         ? "(min-width: 1024px) 560px, 94vw"
                         : "(min-width: 1024px) 260px, 46vw"
                     }
-                    className="size-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                    className={`size-full object-cover transition duration-300 group-hover:scale-[1.03]${
+                      image.id === "dron-dum-2" ? " photo-dron-dum-2" : ""
+                    }`}
                   />
                 </button>
               </li>

@@ -147,16 +147,21 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Široký dron snímek: dům leží vpravo od středu. */
+  object-position: 66% 42%;
+}
+
+/* Bližší dron v mřížce galerie, dům je vpravo od středu snímku. */
+.photo-dron-dum-2 {
+  object-position: 68% 40%;
 }
 
 .hero-photo-mobile {
   display: block;
-  object-position: center center;
 }
 
 .hero-photo-desktop {
   display: none;
-  object-position: center 28%;
 }
 
 .hero-shell {
