@@ -7,8 +7,6 @@ import {
   getDict,
   PHONE_HREF,
   PHONE_LABEL,
-  PHONE_SECONDARY_HREF,
-  PHONE_SECONDARY_LABEL,
   whatsappHref,
 } from "@/lib/content";
 import type { Locale } from "@/lib/site";
@@ -98,15 +96,6 @@ export function Contact({ locale }: { locale: Locale }) {
                   className="inline-block text-[26px] leading-none font-semibold tracking-tight text-dark no-underline transition hover:text-accent md:text-[30px]"
                 >
                   {PHONE_LABEL}
-                </a>
-              </ContactRow>
-
-              <ContactRow icon={<IconPhone />} label={t.contact.phoneSecondaryLabel}>
-                <a
-                  href={PHONE_SECONDARY_HREF}
-                  className="text-dark no-underline transition hover:text-accent"
-                >
-                  {PHONE_SECONDARY_LABEL}
                 </a>
               </ContactRow>
 

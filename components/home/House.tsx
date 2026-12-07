@@ -41,7 +41,17 @@ export function House({ locale }: { locale: Locale }) {
           >
             {t.house.title}
           </h2>
+          <p className="mt-4 text-[20px] leading-[1.35] font-semibold text-dark md:text-[22px]">
+            {t.house.lead}
+          </p>
           <p className="mt-4 text-[17px] leading-[1.65] text-mid">{t.house.intro}</p>
+          <ul className="mx-auto mt-8 max-w-[36rem] list-none space-y-4 p-0 text-left">
+            {t.house.points.map((point) => (
+              <li key={point.label} className="text-[16px] leading-[1.7] text-mid md:text-[17px]">
+                <strong className="font-semibold text-dark">{point.label}:</strong> {point.text}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="apartment-coverflow mt-10 md:mt-12">

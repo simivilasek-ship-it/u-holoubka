@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { getDict, getPhoto, PHONE_HREF, PHONE_LABEL, PREVIO_URL } from "@/lib/content";
+import { getDict, getHeroImage, PHONE_HREF, PHONE_LABEL, PREVIO_URL } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
 export function Hero({ locale }: { locale: Locale }) {
   const t = getDict(locale);
-  const image = getPhoto("exterier-dum", locale);
+  const image = getHeroImage(locale);
 
   return (
     <section id="uvod" className="hero" aria-labelledby="hero-heading">

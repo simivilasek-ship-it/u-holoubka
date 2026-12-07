@@ -1,16 +1,12 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import {
-  ADDRESS_FULL,
   EMAIL,
   EMAIL_HREF,
   getDict,
-  OPERATOR_ICO,
-  OPERATOR_NAME,
+  OPERATOR_FOOTER,
   PHONE_HREF,
   PHONE_LABEL,
-  PHONE_SECONDARY_HREF,
-  PHONE_SECONDARY_LABEL,
   PRIVACY_PATH,
 } from "@/lib/content";
 import { homeRoutes, sectionHref, type Locale } from "@/lib/site";
@@ -39,11 +35,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <p className="mt-4 max-w-sm text-[13px] leading-[1.75] text-white/60">
               {t.footer.description}
             </p>
-            <p className="mt-3 text-[13px] text-white/55">{ADDRESS_FULL}</p>
-            <p className="mt-2 text-[13px] text-white/45">
-              {t.footer.operator}: {OPERATOR_NAME}
-              {OPERATOR_ICO ? `, IČO ${OPERATOR_ICO}` : null}
-            </p>
+            <p className="mt-3 max-w-sm text-[13px] leading-[1.75] text-white/55">{OPERATOR_FOOTER}</p>
           </div>
 
           <div className="flex flex-col gap-2.5">
@@ -70,12 +62,6 @@ export function Footer({ locale }: { locale: Locale }) {
               className="text-sm text-white/75 no-underline transition-colors hover:text-accent-warm"
             >
               {PHONE_LABEL}
-            </a>
-            <a
-              href={PHONE_SECONDARY_HREF}
-              className="text-sm text-white/65 no-underline transition-colors hover:text-accent-warm"
-            >
-              {PHONE_SECONDARY_LABEL}
             </a>
             <a
               href={EMAIL_HREF}
