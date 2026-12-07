@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBase } from "@/lib/paths";
 
 /** Logo z dodaného wordmarku. */
 export function BrandLogo({
@@ -8,7 +9,7 @@ export function BrandLogo({
   light?: boolean;
   className?: string;
 }) {
-  const src = light ? "/logo/logo-on-dark.png" : "/logo/logo.png";
+  const src = withBase(light ? "/logo/logo-on-dark.png" : "/logo/logo.png");
 
   return (
     <Image

@@ -1,10 +1,25 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages project site: /u-holoubka (CUSTOM_DOMAIN=false).
-// Lokal / Vercel / vlastni domena (CUSTOM_DOMAIN=true): bez basePath.
+/** "/u-holoubka", "u-holoubka/" → "/u-holoubka"; prazdne a "/" → "". */
+function normalizeBasePath(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed || trimmed === "/") return "";
+  const withSlash = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  return withSlash.replace(/\/+$/, "");
+}
+
+// Prednost: NEXT_PUBLIC_BASE_PATH (i prazdny retezec = koren).
+// Jinak GitHub Pages project site: /u-holoubka, pokud CUSTOM_DOMAIN neni true.
+// next/image s unoptimized basePath samo neprida — verejne soubory prefixuje withBase().
+const configuredBasePath = process.env.NEXT_PUBLIC_BASE_PATH;
 const onPages = process.env.GITHUB_ACTIONS === "true";
 const customDomain = process.env.CUSTOM_DOMAIN === "true";
-const basePath = onPages && !customDomain ? "/u-holoubka" : "";
+const basePath =
+  configuredBasePath !== undefined
+    ? normalizeBasePath(configuredBasePath)
+    : onPages && !customDomain
+      ? "/u-holoubka"
+      : "";
 
 const nextConfig: NextConfig = {
   output: "export",
