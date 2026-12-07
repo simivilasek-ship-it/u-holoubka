@@ -16,8 +16,6 @@ export const ADDRESS_REGION = { cs: "jižní Morava", en: "South Moravia", de: "
 
 export const PHONE_LABEL = "+420 606 755 594";
 export const PHONE_HREF = "tel:+420606755594";
-export const PHONE_SECONDARY_LABEL = "+420 775 191 239";
-export const PHONE_SECONDARY_HREF = "tel:+420775191239";
 
 export const EMAIL = "pasohlavky2@gmail.com";
 export const EMAIL_HREF = `mailto:${EMAIL}`;
@@ -50,9 +48,11 @@ export function whatsappHref(_locale: Locale = "cs") {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-/** Provozovatel. IČO doplní majitelka, až bude k dispozici. */
-export const OPERATOR_NAME = "Soukromý provozovatel";
-export const OPERATOR_ICO = "";
+/** Provozovatel ubytování (správce údajů). */
+export const OPERATOR_NAME = "Penzion Pasohlávky s.r.o.";
+export const OPERATOR_ICO = "22531459";
+/** Řádek pod logem v patičce, přesně dle majitelky. */
+export const OPERATOR_FOOTER = `${OPERATOR_NAME}, IČO: ${OPERATOR_ICO}, ${ADDRESS_FULL}`;
 export const CHECK_IN = "od 15:00";
 export const CHECK_OUT = "do 10:00";
 export const BEDS_COUNT = 15;
@@ -302,12 +302,34 @@ export function getGalleryImages(locale: Locale): PhotoItem[] {
   return getAllPhotos(locale);
 }
 
+/**
+ * Jediná cesta k fotce v úvodu. Až bude snímek z dronu, vyměňte jen tento soubor
+ * a rozměr v lib/image-sizes.ts. Teď zůstává stávající průčelí domu.
+ */
+export const HERO_IMAGE_PATH = "/foto/exterier-dum.jpg";
+
+const HERO_IMAGE_ALT: L = {
+  cs: "Průčelí domu Ubytování u Holoubka v Pasohlávkách se zelenými okny a oblouky",
+  en: "Front view of Ubytování u Holoubka house in Pasohlávky with arches and green window frames",
+  de: "Vorderansicht des Hauses Ubytování u Holoubka in Pasohlávky mit Bögen und grünen Fenstern",
+};
+
+export function getHeroImage(locale: Locale) {
+  const { width, height } = imageSize(HERO_IMAGE_PATH);
+  return {
+    src: withBase(HERO_IMAGE_PATH),
+    alt: HERO_IMAGE_ALT[locale],
+    width,
+    height,
+  };
+}
+
 /* Coverflow karty */
 export const COVERFLOW_CARDS: Array<{ id: string; photoId: string; name: L }> = [
   { id: "loznice", photoId: "loznice-1", name: { cs: "Ložnice", en: "Bedroom", de: "Schlafzimmer" } },
   { id: "kuchyn", photoId: "kuchyne", name: { cs: "Kuchyň", en: "Kitchen", de: "Küche" } },
   { id: "obyvak", photoId: "obyvaci-pokoj", name: { cs: "Obývák", en: "Living room", de: "Wohnzimmer" } },
-  { id: "herna", photoId: "herna-ping-pong", name: { cs: "Herna", en: "Game room", de: "Spielzimmer" } },
+  { id: "herna", photoId: "herna-ping-pong", name: { cs: "Herny", en: "Game rooms", de: "Spielzimmer" } },
   { id: "koupelna", photoId: "koupelna-sprcha", name: { cs: "Koupelna", en: "Bathroom", de: "Bad" } },
 ];
 
@@ -351,9 +373,9 @@ export const PROCESS_STEPS: Array<{ title: L; text: L }> = [
       de: "Anreise",
     },
     text: {
-      cs: "Příjezd od 15:00. Ve většině případů dle domluvy.",
-      en: "Arrival from 15:00. Usually flexible by arrangement.",
-      de: "Anreise ab 15:00. Meist nach Absprache flexibel.",
+      cs: "Check-in od 15:00 (většinou dle domluvy).",
+      en: "Check-in from 15:00 (usually by arrangement).",
+      de: "Check-in ab 15:00 (meist nach Absprache).",
     },
   },
   {
@@ -363,9 +385,9 @@ export const PROCESS_STEPS: Array<{ title: L; text: L }> = [
       de: "Abreise",
     },
     text: {
-      cs: "Odjezd do 10:00. Ve většině případů dle domluvy.",
-      en: "Departure by 10:00. Usually flexible by arrangement.",
-      de: "Abreise bis 10:00. Meist nach Absprache flexibel.",
+      cs: "Check-out do 10:00 (většinou dle domluvy).",
+      en: "Check-out by 10:00 (usually by arrangement).",
+      de: "Check-out bis 10:00 (meist nach Absprache).",
     },
   },
 ];
@@ -374,13 +396,13 @@ export const CONDITIONS_ROWS: Array<{ label: L; value: L; todo?: string }> = [
   {
     label: { cs: "Minimální pobyt", en: "Minimum stay", de: "Mindestaufenthalt" },
     value: {
-      cs: "dle sezóny, uvidíte v Previu",
-      en: "seasonal, shown in Previo",
-      de: "je nach Saison, in Previo sichtbar",
+      cs: "2 dny",
+      en: "2 days",
+      de: "2 Tage",
     },
   },
   {
-    label: { cs: "Příjezd", en: "Check-in", de: "Anreise" },
+    label: { cs: "Check-in", en: "Check-in", de: "Check-in" },
     value: {
       cs: "od 15:00 (většinou dle domluvy)",
       en: "from 15:00 (usually by arrangement)",
@@ -388,7 +410,7 @@ export const CONDITIONS_ROWS: Array<{ label: L; value: L; todo?: string }> = [
     },
   },
   {
-    label: { cs: "Odjezd", en: "Check-out", de: "Abreise" },
+    label: { cs: "Check-out", en: "Check-out", de: "Check-out" },
     value: {
       cs: "do 10:00 (většinou dle domluvy)",
       en: "by 10:00 (usually by arrangement)",
@@ -418,9 +440,9 @@ export const CONDITIONS_ROWS: Array<{ label: L; value: L; todo?: string }> = [
   {
     label: { cs: "Platba", en: "Payment", de: "Zahlung" },
     value: {
-      cs: "dle rezervace; na místě hotovost",
-      en: "as per booking; cash on site",
-      de: "laut Buchung; vor Ort bar",
+      cs: "převodem na fakturu",
+      en: "by bank transfer against an invoice",
+      de: "per Überweisung auf Rechnung",
     },
   },
   {
@@ -533,9 +555,9 @@ export const FAQ_ITEMS: Array<{ q: L; a: L; todo?: string }> = [
   {
     q: { cs: "Kolik lidí smí v domě spát?", en: "How many people can stay?", de: "Wie viele Personen können übernachten?" },
     a: {
-      cs: "15 lůžek. Dům máte jen pro sebe, nesdílíte ho s dalšími hosty.",
-      en: "15 beds. You have the house to yourselves, no other guests.",
-      de: "15 Betten. Das Haus haben nur Sie, keine weiteren Gäste.",
+      cs: "4 ložnice, celkem 15 lůžek a 3 koupelny. Jsou tu dvě herny. Dům máte jen pro sebe, nesdílíte ho s dalšími hosty.",
+      en: "4 bedrooms, 15 beds in total and 3 bathrooms. There are two game rooms. You have the house to yourselves, no other guests.",
+      de: "4 Schlafzimmer, insgesamt 15 Betten und 3 Bäder. Es gibt zwei Spielzimmer. Das Haus haben nur Sie, keine weiteren Gäste.",
     },
   },
   {
@@ -544,6 +566,38 @@ export const FAQ_ITEMS: Array<{ q: L; a: L; todo?: string }> = [
       cs: "Ano, sauna je součástí domu.",
       en: "Yes, the sauna is part of the house.",
       de: "Ja, die Sauna gehört zum Haus.",
+    },
+  },
+  {
+    q: {
+      cs: "Jaký je minimální pobyt?",
+      en: "What is the minimum stay?",
+      de: "Wie lang ist der Mindestaufenthalt?",
+    },
+    a: {
+      cs: "Minimální pobyt jsou 2 dny.",
+      en: "The minimum stay is 2 days.",
+      de: "Der Mindestaufenthalt beträgt 2 Tage.",
+    },
+  },
+  {
+    q: { cs: "Jak se platí?", en: "How do you pay?", de: "Wie wird bezahlt?" },
+    a: {
+      cs: "Platba převodem na fakturu.",
+      en: "Payment by bank transfer against an invoice.",
+      de: "Zahlung per Überweisung auf Rechnung.",
+    },
+  },
+  {
+    q: {
+      cs: "Kdy je check-in a check-out?",
+      en: "When is check-in and check-out?",
+      de: "Wann ist Check-in und Check-out?",
+    },
+    a: {
+      cs: "Check-in od 15:00, check-out do 10:00 (většinou dle domluvy).",
+      en: "Check-in from 15:00, check-out by 10:00 (usually by arrangement).",
+      de: "Check-in ab 15:00, Check-out bis 10:00 (meist nach Absprache).",
     },
   },
   {
@@ -594,11 +648,31 @@ const cs = {
       "Pronajímáte si dům sami, bez dalších hostů. K jezeru je to asi pět minut pěšky.",
     ctaPrevio: "Zkontrolovat termín",
     ctaCall: "Zavolat",
-    facts: ["15 lůžek, 4 ložnice", "Sauna v domě", "9,0 na Booking.com"],
+    facts: ["15 lůžek, 4 ložnice, 3 koupelny", "Sauna a dvě herny", "9,0 na Booking.com"],
   },
   house: {
     title: "Co v domě je",
-    intro: "Kuchyň, obývák, herna, sauna, čtyři ložnice, tři koupelny a oplocená zahrada. 15 lůžek.",
+    lead: "Pohodlí a prostor pro až 15 hostů",
+    intro:
+      "Dům nabízí velkorysé zázemí pro rodinnou dovolenou, setkání s přáteli i firemní akce. Každý si zde najde své soukromí i místo pro společnou zábavu a odpočinek.",
+    points: [
+      {
+        label: "Ubytování",
+        text: "4 ložnice (celkem 15 lůžek) a 3 koupelny pro maximální komfort bez ranních front.",
+      },
+      {
+        label: "Společné prostory",
+        text: "Plně vybavená kuchyně a prostorný obývací pokoj.",
+      },
+      {
+        label: "Zábava a relax",
+        text: "Soukromá sauna pro dokonalý odpočinek a dvě samostatné herny pro děti i dospělé.",
+      },
+      {
+        label: "Exteriér",
+        text: "Bezpečná, plně oplocená zahrada ideální pro děti i domácí mazlíčky.",
+      },
+    ],
     note: "Nekuřácký dům. Topení radiátory a kamny na dřevo.",
     prev: "Předchozí",
     next: "Další",
@@ -614,7 +688,8 @@ const cs = {
   },
   process: {
     title: "Jak probíhá rezervace",
-    subtitle: "Ceny jsou v Previu. Na webu je nemáme.",
+    subtitle:
+      "Ceny jsou v Previu. Na webu je nemáme. Minimální pobyt jsou 2 dny, platba převodem na fakturu.",
     cta: "Zkontrolovat termín a cenu",
   },
   conditions: {
@@ -649,7 +724,7 @@ const cs = {
   },
   faq: {
     title: "Časté otázky",
-    subtitle: "Parkování, lůžka, sauna, psi, vzdálenost k vodě.",
+    subtitle: "Parkování, lůžka, sauna, minimální pobyt, platba, psi a vzdálenost k vodě.",
   },
   location: {
     title: "Lokalita",
@@ -662,7 +737,6 @@ const cs = {
     title: "Kontakt",
     intro: "Zavolejte, napište e-mail, nebo pošlete krátkou poptávku níže.",
     phoneLabel: "Telefon",
-    phoneSecondaryLabel: "Druhý telefon",
     emailLabel: "E-mail",
     whatsappLabel: "WhatsApp",
     addressLabel: "Adresa",
@@ -690,7 +764,7 @@ const cs = {
   },
   footer: {
     description:
-      "Celý dům v Pasohlávkách u Nových Mlýnů. 15 lůžek, sauna, čtyři ložnice, herna, oplocená zahrada.",
+      "Celý dům v Pasohlávkách u Nových Mlýnů. 4 ložnice, 15 lůžek, 3 koupelny, sauna, dvě herny, oplocená zahrada.",
     rights: "© 2026 Ubytování u Holoubka",
     madeBy: "Web vytvořil Simon Vilášek",
     madeByUrl: "https://simivilasek.cz",
@@ -699,9 +773,9 @@ const cs = {
   },
   privacy: {
     title: "Ochrana osobních údajů",
-    updated: "Aktualizováno 6. 12. 2026",
+    updated: "Aktualizováno 7. 12. 2026",
     intro:
-      "Tyto zásady popisují, jak Ubytování u Holoubka zpracovává osobní údaje při poptávce termínu a komunikaci s hosty.",
+      "Tyto zásady popisují, jak Penzion Pasohlávky s.r.o. zpracovává osobní údaje při poptávce termínu a komunikaci s hosty ubytování U Holoubka.",
     controllerTitle: "Správce údajů",
     purposeTitle: "Účel zpracování",
     purposeBody:
@@ -744,11 +818,31 @@ const en: Dictionary = {
       "You have the house to yourselves, no other guests. About a five-minute walk to the lake.",
     ctaPrevio: "Check availability",
     ctaCall: "Call",
-    facts: ["4 bedrooms, 3 bathrooms", "Book direct", "9.0 on Booking.com"],
+    facts: ["15 beds, 4 bedrooms, 3 bathrooms", "Sauna and two game rooms", "9.0 on Booking.com"],
   },
   house: {
     title: "Inside the house",
-    intro: "Kitchen, living room, game room, four bedrooms, three bathrooms and a fenced garden.",
+    lead: "Comfort and space for up to 15 guests",
+    intro:
+      "The house offers generous space for a family holiday, time with friends or a company gathering. Everyone finds privacy here, and a place to be together and rest.",
+    points: [
+      {
+        label: "Accommodation",
+        text: "4 bedrooms (15 beds in total) and 3 bathrooms, so mornings stay comfortable.",
+      },
+      {
+        label: "Shared rooms",
+        text: "A fully equipped kitchen and a spacious living room.",
+      },
+      {
+        label: "Play and rest",
+        text: "A private sauna and two separate game rooms for children and adults.",
+      },
+      {
+        label: "Outside",
+        text: "A safe, fully fenced garden for children and pets.",
+      },
+    ],
     note: "Non-smoking. Heating by radiators and a wood stove.",
     prev: "Previous",
     next: "Next",
@@ -764,7 +858,8 @@ const en: Dictionary = {
   },
   process: {
     title: "How booking works",
-    subtitle: "Prices are in Previo. We do not list them on this website.",
+    subtitle:
+      "Prices are in Previo. We do not list them on this website. Minimum stay is 2 days, payment by bank transfer against an invoice.",
     cta: "Check dates and price",
   },
   conditions: {
@@ -799,7 +894,7 @@ const en: Dictionary = {
   },
   faq: {
     title: "FAQ",
-    subtitle: "Short answers about parking, capacity and the area.",
+    subtitle: "Parking, beds, sauna, minimum stay, payment, pets and distance to the water.",
   },
   location: {
     title: "Location",
@@ -812,7 +907,6 @@ const en: Dictionary = {
     title: "Contact",
     intro: "Easiest is to call. Or email / send a short enquiry below.",
     phoneLabel: "Phone",
-    phoneSecondaryLabel: "Second phone",
     emailLabel: "Email",
     whatsappLabel: "WhatsApp",
     addressLabel: "Address",
@@ -840,7 +934,7 @@ const en: Dictionary = {
   },
   footer: {
     description:
-      "Whole house in Pasohlávky by Nové Mlýny for up to 15 guests. Four bedrooms, game room, fenced garden.",
+      "Whole house in Pasohlávky by Nové Mlýny. 4 bedrooms, 15 beds, 3 bathrooms, sauna, two game rooms, fenced garden.",
     rights: "© 2026 Ubytování u Holoubka",
     madeBy: "Website by Simon Vilášek",
     madeByUrl: "https://simivilasek.cz",
@@ -872,15 +966,31 @@ const de: Dictionary = {
       "Sie mieten das gesamte Haus ohne weitere Gäste, nur 5 Minuten zu Fuß zum Wasser.",
     ctaPrevio: "Freie Termine und Preis anzeigen",
     ctaCall: "Anrufen",
-    facts: [
-      "4 Schlafzimmer, 3 Bäder",
-      "Ohne Booking-Gebühren",
-      "9,0/10 auf Booking.com",
-    ],
+    facts: ["15 Betten, 4 Schlafzimmer, 3 Bäder", "Sauna und zwei Spielzimmer", "9,0 auf Booking.com"],
   },
   house: {
     title: "Was Sie im Haus finden",
-    intro: "Das ganze Haus für eine Gruppe. Küche, Wohnzimmer, Spielzimmer, Schlafzimmer, Bäder und Garten.",
+    lead: "Komfort und Platz für bis zu 15 Gäste",
+    intro:
+      "Das Haus bietet großzügigen Raum für Familienurlaub, Treffen mit Freunden und Firmentermine. Jeder findet hier Privatsphäre und einen Platz zum Zusammensein und Ausruhen.",
+    points: [
+      {
+        label: "Unterkunft",
+        text: "4 Schlafzimmer (insgesamt 15 Betten) und 3 Bäder, damit der Morgen ohne Warteschlange bleibt.",
+      },
+      {
+        label: "Gemeinsame Räume",
+        text: "Voll ausgestattete Küche und ein geräumiges Wohnzimmer.",
+      },
+      {
+        label: "Spiel und Ruhe",
+        text: "Private Sauna und zwei separate Spielzimmer für Kinder und Erwachsene.",
+      },
+      {
+        label: "Draußen",
+        text: "Sicherer, vollständig eingezäunter Garten für Kinder und Haustiere.",
+      },
+    ],
     note: "Nichtraucherhaus. Heizung über Elektroheizkörper und Holzofen.",
     prev: "Zurück",
     next: "Weiter",
@@ -896,7 +1006,8 @@ const de: Dictionary = {
   },
   process: {
     title: "So funktioniert die Buchung",
-    subtitle: "Termine und Preis prüfen Sie in Previo. Auf dieser Website gibt es keine Preistabelle.",
+    subtitle:
+      "Termine und Preis prüfen Sie in Previo. Auf dieser Website gibt es keine Preistabelle. Mindestaufenthalt 2 Tage, Zahlung per Überweisung auf Rechnung.",
     cta: "Freie Termine und Preis anzeigen",
   },
   conditions: {
@@ -931,7 +1042,7 @@ const de: Dictionary = {
   },
   faq: {
     title: "Häufige Fragen",
-    subtitle: "Kurze Antworten zu Parken, Kapazität und Umgebung.",
+    subtitle: "Parken, Betten, Sauna, Mindestaufenthalt, Zahlung, Haustiere und Entfernung zum Wasser.",
   },
   location: {
     title: "Lage",
@@ -944,7 +1055,6 @@ const de: Dictionary = {
     title: "Kontakt",
     intro: "Rufen Sie an, schreiben Sie eine E-Mail oder senden Sie eine kurze Anfrage.",
     phoneLabel: "Telefon",
-    phoneSecondaryLabel: "Zweites Telefon",
     emailLabel: "E-Mail",
     whatsappLabel: "WhatsApp",
     addressLabel: "Adresse",
@@ -972,7 +1082,7 @@ const de: Dictionary = {
   },
   footer: {
     description:
-      "Ganzes Haus in Pasohlávky an den Nové Mlýny für bis zu 15 Personen. Vier Schlafzimmer, Spielzimmer, eingezäunter Garten.",
+      "Ganzes Haus in Pasohlávky an den Nové Mlýny. 4 Schlafzimmer, 15 Betten, 3 Bäder, Sauna, zwei Spielzimmer, eingezäunter Garten.",
     rights: "© 2026 Ubytování u Holoubka",
     madeBy: "Website von Simon Vilášek",
     madeByUrl: "https://simivilasek.cz",
@@ -1014,6 +1124,7 @@ export function buildLodgingJsonLd(locale: Locale) {
       longitude: GEO.lng,
     },
     numberOfRooms: BEDROOMS_COUNT,
+    numberOfBathroomsTotal: BATHROOMS_COUNT,
     maximumAttendeeCapacity: MAX_GUESTS,
     petsAllowed: true,
     smokingAllowed: false,
@@ -1029,7 +1140,7 @@ export function buildLodgingJsonLd(locale: Locale) {
     },
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "Parkování", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Herna", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Dvě herny", value: true },
       { "@type": "LocationFeatureSpecification", name: "Sauna", value: true },
       { "@type": "LocationFeatureSpecification", name: "Zahrada", value: true },
       { "@type": "LocationFeatureSpecification", name: "Wi-Fi", value: true },

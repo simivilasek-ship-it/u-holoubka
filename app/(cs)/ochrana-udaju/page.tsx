@@ -19,7 +19,7 @@ export const metadata = {
   ...base,
   title: `Ochrana osobních údajů | ${SITE_NAME}`,
   description:
-    "Jak Ubytování u Holoubka zpracovává osobní údaje z poptávek a komunikace s hosty.",
+    "Jak Penzion Pasohlávky s.r.o. zpracovává osobní údaje z poptávek a komunikace s hosty Ubytování u Holoubka.",
   alternates: {
     canonical: "/ochrana-udaju/",
     languages: { "cs-CZ": "/ochrana-udaju/" },
@@ -29,7 +29,7 @@ export const metadata = {
     url: `${SITE_URL}/ochrana-udaju/`,
     title: `Ochrana osobních údajů | ${SITE_NAME}`,
     description:
-      "Jak Ubytování u Holoubka zpracovává osobní údaje z poptávek a komunikace s hosty.",
+      "Jak Penzion Pasohlávky s.r.o. zpracovává osobní údaje z poptávek a komunikace s hosty Ubytování u Holoubka.",
   },
   robots: { index: true, follow: true },
 };
@@ -54,8 +54,7 @@ export default function PrivacyPage() {
           <section className="mt-10">
             <h2 className="text-xl font-bold text-dark">{p.controllerTitle}</h2>
             <p className="mt-3 text-[15px] leading-[1.7] text-mid">
-              {OPERATOR_NAME}
-              {OPERATOR_ICO ? `, IČO ${OPERATOR_ICO}` : null}
+              {OPERATOR_NAME}, IČO: {OPERATOR_ICO}
               <br />
               {ADDRESS_FULL}
               <br />
