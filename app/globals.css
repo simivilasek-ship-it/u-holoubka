@@ -307,22 +307,20 @@
     position: absolute;
     inset: 0 0 0 auto;
     aspect-ratio: auto;
-    width: 62%;
+    width: 58.5%;
     max-height: none;
     min-height: 0;
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(0, 0, 0, 0.4) 14%,
-      rgba(0, 0, 0, 0.85) 32%,
-      #000 48%
+      rgba(0, 0, 0, 0.55) 3.5%,
+      #000 7%
     );
     mask-image: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(0, 0, 0, 0.4) 14%,
-      rgba(0, 0, 0, 0.85) 32%,
-      #000 48%
+      rgba(0, 0, 0, 0.55) 3.5%,
+      #000 7%
     );
   }
 
@@ -336,7 +334,7 @@
     bottom: 0;
     height: 80%;
     object-fit: cover;
-    object-position: 76% 50%;
+    object-position: 80% 50%;
   }
 
   .hero-shell {
@@ -347,7 +345,7 @@
   }
 
   .hero-copy {
-    width: min(28rem, calc(38vw - 4rem));
+    width: min(28rem, calc(41.5vw - max(28px, (100vw - var(--content-max)) / 2 + 24px) - 20px));
   }
 
   .hero h1 {
