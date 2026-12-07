@@ -1,4 +1,5 @@
 import { imageSize } from "@/lib/image-sizes";
+import { withBase } from "@/lib/paths";
 import { homeRoutes, SITE_NAME, SITE_URL, type Locale } from "@/lib/site";
 
 /** Překlady v datech; web běží jen v češtině (`Locale = "cs"`). */
@@ -270,11 +271,11 @@ const RAW_PHOTOS: RawPhoto[] = [
 
 export function getPhoto(id: string, locale: Locale): PhotoItem {
   const found = RAW_PHOTOS.find((p) => p.id === id) ?? RAW_PHOTOS[0];
-  const src = `/foto/${found.id}.jpg`;
-  const { width, height } = imageSize(src);
+  const file = `/foto/${found.id}.jpg`;
+  const { width, height } = imageSize(file);
   return {
     id: found.id,
-    src,
+    src: withBase(file),
     alt: found.alt[locale],
     caption: found.label[locale],
     width,
@@ -284,11 +285,11 @@ export function getPhoto(id: string, locale: Locale): PhotoItem {
 
 export function getAllPhotos(locale: Locale): PhotoItem[] {
   return RAW_PHOTOS.map((p) => {
-    const src = `/foto/${p.id}.jpg`;
-    const { width, height } = imageSize(src);
+    const file = `/foto/${p.id}.jpg`;
+    const { width, height } = imageSize(file);
     return {
       id: p.id,
-      src,
+      src: withBase(file),
       alt: p.alt[locale],
       caption: p.label[locale],
       width,

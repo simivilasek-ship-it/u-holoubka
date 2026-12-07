@@ -1,6 +1,7 @@
 /** GitHub Pages project path; prazdne pro lokal, Vercel a vlastni domenu. */
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+/** Soubory z public/. next/image (unoptimized) basePath neprida; na <Link> ho nepouzivat. */
 export function withBase(path: string): string {
   if (!path.startsWith("/") || path.startsWith("//")) return path;
 
