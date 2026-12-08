@@ -18,9 +18,11 @@ GITHUB_ACTIONS=true CUSTOM_DOMAIN=false npm run build
 
 ## Formulář poptávky
 
-1. Ideálně: klíč z [web3forms.com](https://web3forms.com) na e-mail majitelky → `NEXT_PUBLIC_WEB3FORMS_KEY`
-2. Nebo Formspree URL → `NEXT_PUBLIC_FORM_ENDPOINT`
-3. Bez klíče formulář otevře `mailto:` s vyplněnou poptávkou
+1. Bez nastavení: odeslání otevře **WhatsApp** majitelky s vyplněnou poptávkou (funguje na GitHub Pages hned)
+2. Volitelně tiché e-mailové odeslání: klíč z [web3forms.com](https://web3forms.com) → GitHub Secret `NEXT_PUBLIC_WEB3FORMS_KEY`
+3. Nebo Formspree URL → `NEXT_PUBLIC_FORM_ENDPOINT`
+
+FormSubmit.co / čistý `mailto:` nepoužíváme jako hlavní cestu.
 
 V CI nastavte GitHub Secrets se stejnými názvy (viz `.github/workflows/deploy.yml`).
 
