@@ -12,30 +12,10 @@ import {
 } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
+/** FormSubmit: zdarma, bez registrace a bez předplatného. */
+const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${EMAIL}`;
+
 type Status = "idle" | "sending" | "success" | "validation" | "dateError" | "sendError";
-
-function buildMailto(fields: {
-  name: string;
-  contact: string;
-  arrival: string;
-  departure: string;
-  guests: number;
-  message: string;
-}) {
-  const subject = `Poptávka U Holoubka: ${fields.arrival} - ${fields.departure} (${fields.guests} os.)`;
-  const body = [
-    `Jméno: ${fields.name}`,
-    `Kontakt: ${fields.contact}`,
-    `Příjezd: ${fields.arrival}`,
-    `Odjezd: ${fields.departure}`,
-    `Počet osob: ${fields.guests}`,
-    fields.message ? `Poznámka: ${fields.message}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
 
 export function InquiryForm({ locale }: { locale: Locale }) {
   const t = getDict(locale);
@@ -49,14 +29,15 @@ export function InquiryForm({ locale }: { locale: Locale }) {
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    if (String(data.get("website") ?? "").trim()) {
+    if (String(data.get("_honey") ?? "").trim()) {
       setStatus("success");
       form.reset();
       return;
     }
 
     const name = String(data.get("name") ?? "").trim();
-    const contact = String(data.get("contact") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
     const arrival = String(data.get("arrival") ?? "").trim();
     const departure = String(data.get("departure") ?? "").trim();
     const guests = Number(data.get("guests") ?? 0);
@@ -65,7 +46,8 @@ export function InquiryForm({ locale }: { locale: Locale }) {
 
     if (
       !name ||
-      !contact ||
+      !email ||
+      !phone ||
       !arrival ||
       !departure ||
       !guests ||
@@ -82,36 +64,30 @@ export function InquiryForm({ locale }: { locale: Locale }) {
       return;
     }
 
-    const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
-    const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim();
-    const payload = { name, contact, arrival, departure, guests, message, locale };
-
     setStatus("sending");
 
     try {
-      if (web3Key) {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: web3Key,
-            subject: `Poptávka Ubytování u Holoubka: ${arrival} - ${departure} (${guests} os.)`,
-            from_name: name,
-            ...payload,
-            botcheck: "",
-          }),
-        });
-        const json = (await res.json()) as { success?: boolean };
-        if (!res.ok || !json.success) throw new Error("Web3Forms failed");
-      } else if (endpoint) {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      } else {
-        window.location.href = buildMailto(payload);
+      const res = await fetch(FORMSUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          arrival,
+          departure,
+          guests,
+          message,
+          _subject: "Poptávka termínu - U Holoubka",
+          _replyto: email,
+          _template: "table",
+          _captcha: "false",
+          _honey: "",
+        }),
+      });
+      const json = (await res.json()) as { success?: string | boolean; message?: string };
+      if (!res.ok || json.success === "false" || json.success === false) {
+        throw new Error(json.message || "FormSubmit failed");
       }
 
       setStatus("success");
@@ -129,24 +105,35 @@ export function InquiryForm({ locale }: { locale: Locale }) {
     <form id="poptavka" onSubmit={onSubmit} className="space-y-5" noValidate>
       <div className="sr-only" aria-hidden="true">
         <label>
-          Website
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          Do not fill
+          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         <label className={labelClass}>
           {f.name}
           <input type="text" name="name" required autoComplete="name" className={inputClass} />
         </label>
         <label className={labelClass}>
-          {f.contact}
+          {f.email}
           <input
-            type="text"
-            name="contact"
+            type="email"
+            name="email"
+            required
+            autoComplete="email"
+            inputMode="email"
+            className={inputClass}
+          />
+        </label>
+        <label className={labelClass}>
+          {f.phone}
+          <input
+            type="tel"
+            name="phone"
             required
             autoComplete="tel"
-            inputMode="email"
+            inputMode="tel"
             className={inputClass}
           />
         </label>

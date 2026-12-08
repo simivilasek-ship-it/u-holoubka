@@ -398,6 +398,35 @@ export function getGalleryImages(locale: Locale): PhotoItem[] {
   return [...first, ...rest];
 }
 
+/** Kategorie fotek pro karty v sekci Dům (Prohlédnout fotky). */
+export const HOUSE_PHOTO_CATEGORIES = [
+  {
+    coverId: "loznice-1",
+    match: (id: string) =>
+      id.startsWith("loznice") || id.startsWith("koupelna") || id.startsWith("podkrovi"),
+  },
+  {
+    coverId: "kuchyne",
+    match: (id: string) =>
+      id.startsWith("kuchyne") || id.startsWith("obyvaci") || id.startsWith("jidelna"),
+  },
+  {
+    coverId: "sauna-interier",
+    match: (id: string) => id.startsWith("sauna") || id.startsWith("herna"),
+  },
+  {
+    coverId: "exterier-dum",
+    match: (id: string) =>
+      id.startsWith("exterier") || id.startsWith("dron") || id === "holub-v-okne",
+  },
+] as const;
+
+export function getHouseCategoryPhotos(locale: Locale, categoryIndex: number): PhotoItem[] {
+  const category = HOUSE_PHOTO_CATEGORIES[categoryIndex];
+  if (!category) return [];
+  return getAllPhotos(locale).filter((photo) => category.match(photo.id));
+}
+
 /**
  * Jediná cesta k fotce v úvodu. Rozměr je v lib/image-sizes.ts.
  * Snímek z dronu je asi 1000 px — soubor nezvětšovat.
@@ -499,7 +528,7 @@ export const CONDITIONS_ROWS: Array<{ label: L; value: L; todo?: string }> = [
   {
     label: { cs: "Domácí mazlíčci", en: "Pets", de: "Haustiere" },
     value: {
-      cs: "povolení, poplatek možný",
+      cs: "povoleni, poplatek možný",
       en: "allowed, fee may apply",
       de: "erlaubt, Gebühr möglich",
     },
@@ -690,7 +719,7 @@ export const FAQ_ITEMS: Array<{ q: L; a: L; todo?: string }> = [
   {
     q: { cs: "Můžeme přijet se psem?", en: "Can we bring a dog?", de: "Dürfen wir einen Hund mitbringen?" },
     a: {
-      cs: "Ano, psi jsou povolení. Poplatek může být, domluvte se před rezervací.",
+      cs: "Ano, psi jsou povoleni. Poplatek může být, domluvte se před rezervací.",
       en: "Yes, pets are allowed. A fee may apply; arrange before booking.",
       de: "Ja, Haustiere sind erlaubt. Gebühr möglich; vor der Buchung absprechen.",
     },
@@ -822,7 +851,8 @@ const cs = {
     formTitle: "Poptávka termínu",
     form: {
       name: "Jméno",
-      contact: "Telefon nebo e-mail",
+      email: "E-mail",
+      phone: "Telefon",
       arrival: "Příjezd",
       departure: "Odjezd",
       guests: "Počet osob (max. 15)",
@@ -831,8 +861,8 @@ const cs = {
       gdprLink: "Zásady ochrany osobních údajů",
       submit: "Odeslat poptávku",
       sending: "Odesílám...",
-      success: "Díky, poptávka je odeslaná. Ozveme se.",
-      errorValidation: "Doplňte jméno, kontakt, termín, počet osob a souhlas.",
+      success: "Děkujeme, poptávka byla odeslána. Ozveme se co nejdřív.",
+      errorValidation: "Doplňte jméno, e-mail, telefon, termín, počet osob a souhlas.",
       errorDate: "Odjezd musí být po příjezdu.",
       errorSend: "Poptávku se nepodařilo odeslat. Zavolejte na",
     },
@@ -992,7 +1022,8 @@ const en: Dictionary = {
     formTitle: "Ask about dates",
     form: {
       name: "Name",
-      contact: "Phone or email",
+      email: "Email",
+      phone: "Phone",
       arrival: "Arrival",
       departure: "Departure",
       guests: "Guests (max. 15)",
@@ -1001,8 +1032,8 @@ const en: Dictionary = {
       gdprLink: "Privacy policy",
       submit: "Send enquiry",
       sending: "Sending...",
-      success: "Thanks, enquiry sent. We will get back to you.",
-      errorValidation: "Add name, contact, dates, guests and consent.",
+      success: "Thank you, your enquiry was sent. We will get back to you soon.",
+      errorValidation: "Add name, email, phone, dates, guests and consent.",
       errorDate: "Departure must be after arrival.",
       errorSend: "Could not send the enquiry. Please call",
     },
@@ -1140,7 +1171,8 @@ const de: Dictionary = {
     formTitle: "Terminanfrage",
     form: {
       name: "Name",
-      contact: "Telefon oder E-Mail",
+      email: "E-Mail",
+      phone: "Telefon",
       arrival: "Anreise",
       departure: "Abreise",
       guests: "Personen (max. 15)",
@@ -1149,8 +1181,8 @@ const de: Dictionary = {
       gdprLink: "Datenschutzerklärung",
       submit: "Anfrage senden",
       sending: "Wird gesendet...",
-      success: "Danke, Ihre Anfrage wurde gesendet.",
-      errorValidation: "Bitte Name, Kontakt, Termin, Personenzahl und Einwilligung ausfüllen.",
+      success: "Danke, Ihre Anfrage wurde gesendet. Wir melden uns bald.",
+      errorValidation: "Bitte Name, E-Mail, Telefon, Termin, Personenzahl und Einwilligung ausfüllen.",
       errorDate: "Das Abreisedatum muss nach dem Anreisedatum liegen.",
       errorSend: "Anfrage konnte nicht gesendet werden. Bitte rufen Sie an unter",
     },

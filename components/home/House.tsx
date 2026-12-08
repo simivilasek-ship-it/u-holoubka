@@ -1,18 +1,37 @@
-import Image from "next/image";
-import Link from "next/link";
-import { getDict, getPhoto } from "@/lib/content";
-import { sectionHref, type Locale } from "@/lib/site";
+"use client";
 
-const HOUSE_POINT_PHOTOS = [
-  "loznice-1",
-  "kuchyne",
-  "sauna-interier",
-  "exterier-dum",
-] as const;
+import Image from "next/image";
+import { useState } from "react";
+import { Lightbox } from "@/components/Lightbox";
+import {
+  getDict,
+  getHouseCategoryPhotos,
+  getPhoto,
+  HOUSE_PHOTO_CATEGORIES,
+} from "@/lib/content";
+import type { Locale } from "@/lib/site";
+
+function scrollToGallery() {
+  const section = document.getElementById("fotografie");
+  if (!section) return;
+  section.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 export function House({ locale }: { locale: Locale }) {
   const t = getDict(locale);
-  const galleryHref = sectionHref(locale, "fotografie");
+  const [lightbox, setLightbox] = useState<{ index: number; category: number } | null>(null);
+
+  function openCategory(categoryIndex: number) {
+    const photos = getHouseCategoryPhotos(locale, categoryIndex);
+    if (photos.length === 0) {
+      scrollToGallery();
+      return;
+    }
+    setLightbox({ category: categoryIndex, index: 0 });
+  }
+
+  const lightboxPhotos =
+    lightbox === null ? [] : getHouseCategoryPhotos(locale, lightbox.category);
 
   return (
     <section
@@ -41,7 +60,8 @@ export function House({ locale }: { locale: Locale }) {
 
         <ul className="mt-8 grid list-none grid-cols-1 gap-0 divide-y divide-line p-0 md:mt-12 md:grid-cols-2 md:gap-6 md:divide-y-0 lg:grid-cols-4 lg:gap-5">
           {t.house.points.map((point, index) => {
-            const photo = getPhoto(HOUSE_POINT_PHOTOS[index] ?? HOUSE_POINT_PHOTOS[0], locale);
+            const coverId = HOUSE_PHOTO_CATEGORIES[index]?.coverId ?? HOUSE_PHOTO_CATEGORIES[0].coverId;
+            const photo = getPhoto(coverId, locale);
             return (
               <li
                 key={point.label}
@@ -65,13 +85,14 @@ export function House({ locale }: { locale: Locale }) {
                   <p className="mt-1 text-[14.5px] leading-[1.55] text-mid md:mt-2 md:flex-1 md:text-[15px] md:leading-[1.65]">
                     {point.text}
                   </p>
-                  <Link
-                    href={galleryHref}
-                    className="mt-4 hidden items-center gap-1.5 text-[15px] font-semibold text-accent no-underline transition-colors hover:text-accent-lt md:inline-flex"
+                  <button
+                    type="button"
+                    onClick={() => openCategory(index)}
+                    className="mt-3 inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-[15px] font-semibold text-accent transition-colors hover:text-accent-lt md:mt-4"
                   >
                     <span>{t.house.cardCta}</span>
                     <span aria-hidden="true">→</span>
-                  </Link>
+                  </button>
                 </div>
               </li>
             );
@@ -79,17 +100,22 @@ export function House({ locale }: { locale: Locale }) {
         </ul>
 
         <div className="mt-8 flex flex-col items-stretch gap-4 md:mt-10 md:items-center">
-          <Link
-            href={galleryHref}
-            className="inline-flex min-h-12 items-center justify-center rounded-[6px] bg-accent px-5 text-[15px] font-semibold text-white no-underline transition-colors hover:bg-accent-lt md:hidden"
-          >
-            {t.house.cardCta}
-          </Link>
           <p className="max-w-[40rem] text-left text-[14px] leading-relaxed text-soft md:text-center md:text-[15px]">
             {t.house.note}
           </p>
         </div>
       </div>
+
+      <Lightbox
+        images={lightboxPhotos}
+        start={lightbox?.index ?? null}
+        onClose={() => setLightbox(null)}
+        labels={{
+          close: t.gallery.close,
+          prev: t.gallery.prev,
+          next: t.gallery.next,
+        }}
+      />
     </section>
   );
 }

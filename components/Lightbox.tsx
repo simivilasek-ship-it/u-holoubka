@@ -61,14 +61,37 @@ export function Lightbox({
       if (event.key === "Escape") {
         event.preventDefault();
         close();
+        return;
       }
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         step(-1);
+        return;
       }
       if (event.key === "ArrowRight") {
         event.preventDefault();
         step(1);
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => !el.hasAttribute("disabled") && el.tabIndex !== -1);
+
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -93,12 +116,9 @@ export function Lightbox({
       className="fixed inset-0 z-[9500] flex flex-col items-center justify-between bg-[#161e19] px-4 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8"
       role="dialog"
       aria-modal="true"
-      aria-label={image.alt}
+      aria-label="Fotografie"
       tabIndex={-1}
       onKeyDown={onDialogKeyDown}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) close();
-      }}
       onTouchStart={(event) => {
         touchX.current = event.touches[0]?.clientX ?? 0;
       }}
@@ -107,7 +127,7 @@ export function Lightbox({
         if (Math.abs(delta) > 40) step(delta > 0 ? 1 : -1);
       }}
     >
-      <div className="flex w-full max-w-[1220px] justify-end">
+      <div className="flex w-full max-w-[1220px] justify-end" onClick={(event) => event.stopPropagation()}>
         <button
           ref={closeBtnRef}
           type="button"
@@ -119,12 +139,18 @@ export function Lightbox({
         </button>
       </div>
 
-      <div className="relative my-3 flex w-full flex-1 items-center justify-center overflow-hidden">
+      <div
+        className="relative my-3 flex w-full flex-1 items-center justify-center overflow-hidden"
+        onClick={close}
+      >
         <button
           type="button"
           className="absolute top-1/2 left-0 z-[2] flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/30 bg-[#161e19] text-3xl leading-none text-white hover:bg-white/15 sm:left-2 sm:size-12"
           aria-label={labels.prev}
-          onClick={() => step(-1)}
+          onClick={(event) => {
+            event.stopPropagation();
+            step(-1);
+          }}
         >
           ‹
         </button>
@@ -135,24 +161,28 @@ export function Lightbox({
           width={image.width}
           height={image.height}
           sizes="92vw"
-          className="block h-auto max-h-[76vh] w-auto max-w-[88vw] object-contain"
+          className="relative z-[1] block h-auto max-h-[76vh] w-auto max-w-[88vw] object-contain"
           style={{
             maxWidth: `min(88vw, ${image.width}px)`,
             maxHeight: `min(76vh, ${image.height}px)`,
           }}
+          onClick={(event) => event.stopPropagation()}
         />
 
         <button
           type="button"
           className="absolute top-1/2 right-0 z-[2] flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/30 bg-[#161e19] text-3xl leading-none text-white hover:bg-white/15 sm:right-2 sm:size-12"
           aria-label={labels.next}
-          onClick={() => step(1)}
+          onClick={(event) => {
+            event.stopPropagation();
+            step(1);
+          }}
         >
           ›
         </button>
       </div>
 
-      <div className="max-w-xl text-center">
+      <div className="max-w-xl text-center" onClick={(event) => event.stopPropagation()}>
         <p className="text-sm text-white/90">{image.caption}</p>
         <p className="mt-1 text-xs tracking-[0.12em] text-white/60">
           {index + 1} / {images.length}
