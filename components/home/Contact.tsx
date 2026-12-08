@@ -74,7 +74,7 @@ export function Contact({ locale }: { locale: Locale }) {
     <section
       id="kontakt"
       aria-labelledby="contact-heading"
-      className="border-t border-line bg-bg py-16 md:py-28"
+      className="border-t border-line bg-bg py-20 md:py-32"
     >
       <div className="mx-auto max-w-[var(--content-max)] px-4 sm:px-6">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 xl:gap-20">

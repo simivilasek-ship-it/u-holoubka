@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import {
+  ADDRESS_FULL,
   EMAIL,
   EMAIL_HREF,
   getDict,
-  OPERATOR_FOOTER,
+  OPERATOR_ICO,
+  OPERATOR_NAME,
   PHONE_HREF,
   PHONE_LABEL,
   PRIVACY_PATH,
@@ -25,50 +27,59 @@ export function Footer({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <footer className="bg-dark pt-16 pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-white/65 lg:pb-10">
+    <footer className="bg-dark pt-20 pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-white/65 lg:pb-12 lg:pt-24">
       <div className="mx-auto max-w-[var(--content-max)] px-4 sm:px-6">
-        <div className="mb-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_auto_auto] lg:gap-16">
+        <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-16">
           <div>
             <Link href={homeRoutes[locale]} className="inline-block no-underline">
               <BrandLogo light />
             </Link>
-            <p className="mt-4 max-w-sm text-[13px] leading-[1.75] text-white/60">
+            <div className="mt-5 space-y-1 text-[13px] leading-[1.7] text-white/70">
+              <p className="m-0 font-semibold text-white/85">{OPERATOR_NAME}</p>
+              <p className="m-0">IČO: {OPERATOR_ICO}</p>
+              <p className="m-0">{ADDRESS_FULL}</p>
+            </div>
+            <p className="mt-4 max-w-sm text-[13px] leading-[1.7] text-white/50">
               {t.footer.description}
             </p>
-            <p className="mt-3 max-w-sm text-[13px] leading-[1.75] text-white/55">{OPERATOR_FOOTER}</p>
           </div>
 
-          <div className="flex flex-col gap-2.5">
+          <nav className="flex flex-col gap-2.5" aria-label={t.nav.ariaNav}>
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-white/65 no-underline transition-colors hover:text-accent-warm"
+                className="text-sm text-white/70 no-underline transition-colors hover:text-accent-warm"
               >
                 {link.label}
               </Link>
             ))}
             <Link
               href={PRIVACY_PATH}
-              className="text-sm text-white/65 no-underline transition-colors hover:text-accent-warm"
+              className="text-sm text-white/70 no-underline transition-colors hover:text-accent-warm"
             >
               {t.footer.privacy}
             </Link>
-          </div>
+          </nav>
 
-          <div className="flex flex-col gap-2.5">
-            <a
-              href={PHONE_HREF}
-              className="text-sm text-white/75 no-underline transition-colors hover:text-accent-warm"
-            >
-              {PHONE_LABEL}
-            </a>
-            <a
-              href={EMAIL_HREF}
-              className="text-sm text-white/75 no-underline transition-colors hover:text-accent-warm"
-            >
-              {EMAIL}
-            </a>
+          <div>
+            <p className="m-0 mb-3 text-[12px] font-bold tracking-[0.1em] text-white/45 uppercase">
+              {t.nav.contact}
+            </p>
+            <div className="flex flex-col gap-2.5">
+              <a
+                href={PHONE_HREF}
+                className="text-sm text-white/80 no-underline transition-colors hover:text-accent-warm"
+              >
+                {PHONE_LABEL}
+              </a>
+              <a
+                href={EMAIL_HREF}
+                className="text-sm text-white/80 no-underline transition-colors hover:text-accent-warm"
+              >
+                {EMAIL}
+              </a>
+            </div>
           </div>
         </div>
 

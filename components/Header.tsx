@@ -19,14 +19,16 @@ export function Header({ locale }: { locale: Locale }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
+  const [navReady, setNavReady] = useState(false);
 
+  // FAQ a lokalita jen v mobilním menu (+ footer).
   const links = [
     { href: sectionHref(locale, "dum"), id: "dum", label: t.nav.house },
     { href: sectionHref(locale, "fotografie"), id: "fotografie", label: t.nav.gallery },
     { href: sectionHref(locale, "rezervace"), id: "rezervace", label: t.nav.booking },
     { href: sectionHref(locale, "recenze"), id: "recenze", label: t.nav.reviews },
-    { href: sectionHref(locale, "faq"), id: "faq", label: t.nav.faq },
-    { href: sectionHref(locale, "lokalita"), id: "lokalita", label: t.nav.location },
+    { href: sectionHref(locale, "faq"), id: "faq", label: t.nav.faq, mobileOnly: true },
+    { href: sectionHref(locale, "lokalita"), id: "lokalita", label: t.nav.location, mobileOnly: true },
     { href: sectionHref(locale, "kontakt"), id: "kontakt", label: t.nav.contact },
   ];
 
@@ -42,6 +44,7 @@ export function Header({ locale }: { locale: Locale }) {
       setCurrent(id);
     };
     onScroll();
+    setNavReady(true);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -62,7 +65,7 @@ export function Header({ locale }: { locale: Locale }) {
       }`}
     >
       <nav
-        className="mx-auto flex h-full max-w-[var(--content-max)] items-center justify-between gap-3 px-4 sm:px-6"
+        className="mx-auto flex h-full max-w-[var(--content-max)] items-center justify-between gap-4 px-4 sm:px-6"
         aria-label={t.nav.ariaNav}
       >
         <Link
@@ -74,14 +77,14 @@ export function Header({ locale }: { locale: Locale }) {
           <BrandLogo />
         </Link>
 
-        <ul className={`nav-menu flex list-none items-center gap-0.5 ${open ? "is-open" : ""}`}>
+        <ul className={`nav-menu flex list-none items-center gap-1 lg:gap-2 xl:gap-2.5 ${open ? "is-open" : ""}`}>
           {links.map((link) => (
-            <li key={link.id}>
+            <li key={link.id} className={link.mobileOnly ? "lg:hidden" : undefined}>
               <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`rounded-[6px] px-2 py-2 text-[13px] font-medium whitespace-nowrap no-underline transition duration-200 xl:px-2.5 xl:text-sm ${
-                  current === link.id ? "text-accent" : "text-mid hover:text-ink"
+                className={`rounded-[6px] px-3 py-2.5 text-[13px] font-medium whitespace-nowrap no-underline transition duration-200 xl:px-3.5 xl:text-sm ${
+                  navReady && current === link.id ? "text-accent" : "text-mid hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -94,7 +97,7 @@ export function Header({ locale }: { locale: Locale }) {
               href={PHONE_HREF}
               onClick={() => setOpen(false)}
               aria-label={`${t.nav.call} ${PHONE_LABEL}`}
-              className="nav-cta ml-0 inline-flex items-center justify-center gap-2 rounded-[6px] bg-accent px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:bg-accent-lt lg:ml-2 lg:px-[18px] lg:py-2.5"
+              className="nav-cta ml-0 inline-flex items-center justify-center gap-2 rounded-[6px] bg-accent px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:bg-accent-lt lg:ml-3 lg:px-5 lg:py-2.5"
             >
               <PhoneIcon />
               <span>{t.nav.call}</span>

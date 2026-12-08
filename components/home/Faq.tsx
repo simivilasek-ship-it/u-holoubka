@@ -13,7 +13,7 @@ export function Faq({ locale }: { locale: Locale }) {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-t border-line bg-bg py-16 md:py-28"
+      className="border-t border-line bg-bg py-20 md:py-32"
     >
       <div className="mx-auto max-w-[720px] px-4 sm:px-6">
         <div className="mb-8">

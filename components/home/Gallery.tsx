@@ -21,7 +21,7 @@ export function Gallery({ locale }: { locale: Locale }) {
     <section
       id="fotografie"
       aria-labelledby="gallery-heading"
-      className="border-t border-line bg-bg-alt py-16 md:py-28"
+      className="border-t border-line bg-bg-alt py-20 md:py-32"
     >
       <div className="mx-auto max-w-[var(--content-max)] px-4 sm:px-6">
         <div className="max-w-[36rem]">

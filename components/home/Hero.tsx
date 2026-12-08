@@ -16,16 +16,17 @@ export function Hero({ locale }: { locale: Locale }) {
           height={image.height}
           preload
           fetchPriority="high"
-          sizes="(min-width: 1024px) 59vw, 100vw"
+          sizes="(min-width: 1024px) 50vw, 100vw"
           className="hero-photo hero-photo-mobile"
         />
         <Image
           src={image.src}
-          alt={image.alt}
+          alt=""
           width={image.width}
           height={image.height}
-          sizes="59vw"
+          sizes="50vw"
           className="hero-photo hero-photo-desktop"
+          aria-hidden="true"
         />
       </div>
 
@@ -33,10 +34,9 @@ export function Hero({ locale }: { locale: Locale }) {
         <div className="hero-copy">
           <p className="hero-kicker">{t.hero.eyebrow}</p>
           <h1 id="hero-heading">
-            {t.hero.title.split("\n").map((line, i, arr) => (
-              <span key={line}>
+            {t.hero.title.split("\n").map((line) => (
+              <span key={line} className="hero-title-line">
                 {line}
-                {i < arr.length - 1 ? <br /> : null}
               </span>
             ))}
           </h1>

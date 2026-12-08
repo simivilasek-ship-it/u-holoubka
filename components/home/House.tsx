@@ -1,152 +1,91 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useState } from "react";
-import type { Swiper as SwiperType } from "swiper";
-import { EffectCoverflow } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import {
-  COVERFLOW_CARDS,
-  getDict,
-  getPhoto,
-  HOUSE_FACTS_ROW,
-} from "@/lib/content";
+import { getDict, getPhoto } from "@/lib/content";
 import { sectionHref, type Locale } from "@/lib/site";
 
-import "swiper/css";
-import "swiper/css/effect-coverflow";
+const HOUSE_POINT_PHOTOS = [
+  "loznice-1",
+  "kuchyne",
+  "sauna-interier",
+  "exterier-dum",
+] as const;
 
 export function House({ locale }: { locale: Locale }) {
   const t = getDict(locale);
-  const [swiper, setSwiper] = useState<SwiperType | null>(null);
-  const [active, setActive] = useState(0);
-  const total = COVERFLOW_CARDS.length;
-
-  const onSlideChange = useCallback((instance: SwiperType) => {
-    setActive(instance.realIndex);
-  }, []);
+  const galleryHref = sectionHref(locale, "fotografie");
 
   return (
     <section
       id="dum"
       aria-labelledby="house-heading"
-      className="overflow-x-hidden bg-bg py-16 md:py-28"
+      className="border-t border-line bg-bg pt-28 pb-16 md:pt-48 md:pb-28"
     >
       <div className="mx-auto max-w-[var(--content-max)] px-4 sm:px-6">
-        <div className="mx-auto max-w-[40rem] text-center">
+        <div className="max-w-[40rem] text-left md:mx-auto md:text-center">
+          <p className="text-[12px] font-bold tracking-[0.14em] text-accent uppercase">
+            {t.nav.house}
+          </p>
           <h2
             id="house-heading"
-            className="text-[30px] leading-[1.1] font-bold text-dark md:text-[40px]"
+            className="mt-2.5 text-[28px] leading-[1.12] font-bold text-dark md:mt-3 md:text-[40px]"
           >
             {t.house.title}
           </h2>
-          <p className="mt-4 text-[20px] leading-[1.35] font-semibold text-dark md:text-[22px]">
+          <p className="mt-2.5 text-[17px] leading-snug font-semibold text-dark md:mt-3 md:text-[20px]">
             {t.house.lead}
           </p>
-          <p className="mt-4 text-[17px] leading-[1.65] text-mid">{t.house.intro}</p>
-          <ul className="mx-auto mt-8 max-w-[36rem] list-none space-y-4 p-0 text-left">
-            {t.house.points.map((point) => (
-              <li key={point.label} className="text-[16px] leading-[1.7] text-mid md:text-[17px]">
-                <strong className="font-semibold text-dark">{point.label}:</strong> {point.text}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-3 text-[16px] leading-[1.6] text-mid md:mt-4 md:text-[17px] md:leading-[1.65]">
+            {t.house.intro}
+          </p>
         </div>
 
-        <div className="apartment-coverflow mt-10 md:mt-12">
-          <Swiper
-            modules={[EffectCoverflow]}
-            effect="coverflow"
-            grabCursor
-            centeredSlides
-            slidesPerView="auto"
-            slideToClickedSlide
-            loop
-            loopAdditionalSlides={2}
-            speed={600}
-            coverflowEffect={{
-              rotate: 28,
-              stretch: 0,
-              depth: 180,
-              modifier: 1,
-              scale: 0.92,
-              slideShadows: false,
-            }}
-            onSwiper={setSwiper}
-            onSlideChange={onSlideChange}
-            className="apartment-coverflow-swiper"
-          >
-            {COVERFLOW_CARDS.map((card) => {
-              const image = getPhoto(card.photoId, locale);
-              return (
-                <SwiperSlide key={card.id} className="apartment-coverflow-slide">
-                  <Link
-                    href={sectionHref(locale, "fotografie")}
-                    className="apartment-coverflow-card"
-                    aria-label={card.name[locale]}
-                    tabIndex={-1}
-                  >
-                    <div className="apartment-coverflow-photo">
-                      <Image
-                        src={image.src}
-                        alt=""
-                        width={image.width}
-                        height={image.height}
-                        loading="lazy"
-                        sizes="(min-width: 768px) 720px, 92vw"
-                        className="size-full object-cover"
-                      />
-                      <span className="apartment-coverflow-dim" aria-hidden="true" />
-                      <h3 className="apartment-coverflow-title">{card.name[locale]}</h3>
-                    </div>
-                  </Link>
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
-
-          <div className="apartment-coverflow-controls">
-            <button
-              type="button"
-              className="apartment-coverflow-nav"
-              aria-label={t.house.prev}
-              onClick={() => swiper?.slidePrev()}
-            >
-              ‹
-            </button>
-            <span className="apartment-coverflow-counter" aria-live="polite">
-              {active + 1} / {total}
-            </span>
-            <button
-              type="button"
-              className="apartment-coverflow-nav"
-              aria-label={t.house.next}
-              onClick={() => swiper?.slideNext()}
-            >
-              ›
-            </button>
-          </div>
-        </div>
-
-        <div className="mx-auto mt-8 max-w-[48rem] md:mt-10">
-          <ul className="house-facts m-0 grid list-none grid-cols-2 gap-y-5 p-0 sm:grid-cols-3 md:grid-cols-5 md:gap-y-0">
-            {HOUSE_FACTS_ROW.map((fact) => (
+        <ul className="mt-8 grid list-none grid-cols-1 gap-0 divide-y divide-line p-0 md:mt-12 md:grid-cols-2 md:gap-6 md:divide-y-0 lg:grid-cols-4 lg:gap-5">
+          {t.house.points.map((point, index) => {
+            const photo = getPhoto(HOUSE_POINT_PHOTOS[index] ?? HOUSE_POINT_PHOTOS[0], locale);
+            return (
               <li
-                key={fact.value + fact.label.cs}
-                className="flex flex-col items-center justify-center px-2 text-center"
+                key={point.label}
+                className="flex gap-3.5 py-4 first:pt-0 last:pb-0 md:h-full md:flex-col md:gap-0 md:overflow-hidden md:rounded-[10px] md:bg-white md:py-0 md:shadow-[0_10px_28px_rgba(30,36,33,0.08)]"
               >
-                <p className="m-0 text-[22px] leading-none font-bold tracking-tight text-dark md:text-[26px]">
-                  {fact.value}
-                </p>
-                <p className="mt-1.5 text-[12px] leading-snug text-soft md:text-[13px]">
-                  {fact.label[locale]}
-                </p>
+                <div className="relative size-[4.75rem] shrink-0 overflow-hidden rounded-[8px] bg-bg-alt md:aspect-[4/3] md:size-auto md:rounded-none">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 45vw, 76px"
+                    className="size-full object-cover"
+                    loading={index === 0 ? "eager" : "lazy"}
+                  />
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col justify-center md:p-5 lg:p-6">
+                  <h3 className="text-[1.05rem] leading-snug font-bold text-dark md:text-[1.15rem]">
+                    {point.label}
+                  </h3>
+                  <p className="mt-1 text-[14.5px] leading-[1.55] text-mid md:mt-2 md:flex-1 md:text-[15px] md:leading-[1.65]">
+                    {point.text}
+                  </p>
+                  <Link
+                    href={galleryHref}
+                    className="mt-4 hidden items-center gap-1.5 text-[15px] font-semibold text-accent no-underline transition-colors hover:text-accent-lt md:inline-flex"
+                  >
+                    <span>{t.house.cardCta}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
               </li>
-            ))}
-          </ul>
+            );
+          })}
+        </ul>
 
-          <p className="mt-5 text-center text-[15px] leading-relaxed text-soft">
+        <div className="mt-8 flex flex-col items-stretch gap-4 md:mt-10 md:items-center">
+          <Link
+            href={galleryHref}
+            className="inline-flex min-h-12 items-center justify-center rounded-[6px] bg-accent px-5 text-[15px] font-semibold text-white no-underline transition-colors hover:bg-accent-lt md:hidden"
+          >
+            {t.house.cardCta}
+          </Link>
+          <p className="max-w-[40rem] text-left text-[14px] leading-relaxed text-soft md:text-center md:text-[15px]">
             {t.house.note}
           </p>
         </div>

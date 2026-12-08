@@ -2,6 +2,7 @@
 export const imageSizes: Record<string, { width: number; height: number }> = {
   "/foto/dron-dum.jpg": { width: 1000, height: 564 },
   "/foto/dron-dum-2.jpg": { width: 1024, height: 707 },
+  "/foto/dron-dum-hero.jpg": { width: 1024, height: 766 },
   "/foto/exterier-dum.jpg": { width: 2000, height: 1355 },
   "/foto/hero-pasohlavky-leto.jpg": { width: 2400, height: 1626 },
   "/foto/holub-v-okne.jpg": { width: 682, height: 1024 },
@@ -29,10 +30,18 @@ export const imageSizes: Record<string, { width: number; height: number }> = {
   "/foto/koupelna-vana.jpg": { width: 1484, height: 2000 },
   "/foto/wc.jpg": { width: 1466, height: 2000 },
   "/foto/galerie-01-dum-exterier.jpg": { width: 2000, height: 1355 },
-  "/foto/galerie-02-zahrada-posezeni.jpg": { width: 1100, height: 1400 },
   "/foto/galerie-06-terasa-rano.jpg": { width: 1600, height: 1050 },
   "/foto/o-ubytovani-dum-zahrada.jpg": { width: 1200, height: 1500 },
   "/foto/og-u-holoubka.jpg": { width: 1200, height: 630 },
+  "/foto/sauna-relax.jpg": { width: 576, height: 768 },
+  "/foto/sauna-interier.jpg": { width: 576, height: 768 },
+  "/foto/sauna-interier-2.jpg": { width: 576, height: 768 },
+  "/foto/herna-poker.jpg": { width: 767, height: 1024 },
+  "/foto/exterier-drevo.jpg": { width: 768, height: 1024 },
+  "/foto/podkrovi-hraci-koutek.jpg": { width: 1024, height: 682 },
+  "/foto/herna-spolecenska.jpg": { width: 1024, height: 689 },
+  "/foto/chodba-patro.jpg": { width: 1024, height: 768 },
+  "/foto/podkrovi-dve-luzka.jpg": { width: 1024, height: 768 },
 };
 
 

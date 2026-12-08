@@ -17,7 +17,7 @@ export const homeRoutes: Record<Locale, string> = {
 const metaCopy = {
   title: "Ubytování u Holoubka | Celý dům v Pasohlávkách, 15 lůžek",
   description:
-    "Celý dům v Pasohlávkách 70. 4 ložnice, 15 lůžek, 3 koupelny, sauna, dvě herny a oplocená zahrada. Asi 500 m k Novomlýnským nádržím. Hodnocení 9,0 na Booking.com.",
+    "Pronájem celého domu v Pasohlávkách 70 u Nových Mlýnů. 15 lůžek, 4 ložnice, 3 koupelny, sauna, dvě herny a oplocená zahrada. Rezervace napřímo. Hodnocení 9,0 na Booking.com.",
   ogAlt: "Dům Ubytování u Holoubka v Pasohlávkách",
 };
 
@@ -29,7 +29,7 @@ export function sectionHref(_locale: Locale, id: string): string {
 export function buildSiteMetadata(_locale: Locale = "cs"): Metadata {
   const verificationId = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
   // SITE_URL uz obsahuje project path (/u-holoubka) - nepridavat withBase znovu.
-  const ogImage = `${SITE_URL}/foto/exterier-dum.jpg`;
+  const ogImage = `${SITE_URL}/foto/og-u-holoubka.jpg`;
 
   return {
     metadataBase: new URL(`${SITE_URL}/`),
@@ -40,11 +40,13 @@ export function buildSiteMetadata(_locale: Locale = "cs"): Metadata {
       "ubytování Pasohlávky",
       "U Holoubka",
       "Nové Mlýny",
-      "pronájem domu",
+      "pronájem domu Pasohlávky",
+      "sauna Pasohlávky",
       "Pálava",
       "Aqualand Moravia",
       "celý dům",
       "15 lůžek",
+      "rezervace napřímo",
     ],
     authors: [{ name: SITE_NAME }],
     creator: SITE_NAME,
@@ -62,8 +64,8 @@ export function buildSiteMetadata(_locale: Locale = "cs"): Metadata {
       images: [
         {
           url: ogImage,
-          width: 2000,
-          height: 1355,
+          width: 1200,
+          height: 630,
           alt: metaCopy.ogAlt,
         },
       ],

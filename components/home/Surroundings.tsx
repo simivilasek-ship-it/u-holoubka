@@ -15,7 +15,7 @@ export function Surroundings({ locale }: { locale: Locale }) {
     <section
       id="lokalita"
       aria-labelledby="location-heading"
-      className="border-t border-line bg-bg-alt py-16 md:py-28"
+      className="border-t border-line bg-bg py-20 md:py-32"
     >
       <div className="mx-auto max-w-[var(--content-max)] px-4 sm:px-6">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">

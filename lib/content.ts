@@ -268,12 +268,84 @@ const RAW_PHOTOS: RawPhoto[] = [
     },
   },
   {
-    id: "galerie-02-zahrada-posezeni",
-    label: { cs: "zahrada", en: "garden", de: "Garten" },
+    id: "sauna-relax",
+    label: { cs: "sauna: zázemí", en: "sauna lounge", de: "Sauna-Vorraum" },
     alt: {
-      cs: "Posezení v oplocené zahradě u domu Ubytování u Holoubka",
-      en: "Seating in the fenced garden at Ubytování u Holoubka",
-      de: "Sitzplatz im eingezäunten Garten von Ubytování u Holoubka",
+      cs: "Relaxační prostor před saunou s dřevěným lehátkem a sprchou",
+      en: "Relaxation area by the sauna with a wooden lounger and shower",
+      de: "Ruhebereich vor der Sauna mit Holzliege und Dusche",
+    },
+  },
+  {
+    id: "sauna-interier",
+    label: { cs: "sauna", en: "sauna", de: "Sauna" },
+    alt: {
+      cs: "Interiér dřevěné sauny s lavicemi",
+      en: "Interior of the wooden sauna with benches",
+      de: "Innenraum der Holzsauna mit Bänken",
+    },
+  },
+  {
+    id: "sauna-interier-2",
+    label: { cs: "sauna: pohled dovnitř", en: "sauna interior", de: "Sauna von innen" },
+    alt: {
+      cs: "Pohled do sauny ze dveří, lavice a topidlo",
+      en: "View into the sauna from the doorway, benches and heater",
+      de: "Blick in die Sauna von der Tür aus, Bänke und Ofen",
+    },
+  },
+  {
+    id: "herna-poker",
+    label: { cs: "herna: poker stůl", en: "game room: poker table", de: "Spielzimmer: Pokertisch" },
+    alt: {
+      cs: "Herní místnost s kulatým pokerovým stolem a židlemi",
+      en: "Game room with a round poker table and chairs",
+      de: "Spielzimmer mit rundem Pokertisch und Stühlen",
+    },
+  },
+  {
+    id: "herna-spolecenska",
+    label: { cs: "herna: společenská místnost", en: "game room lounge", de: "Spielzimmer Lounge" },
+    alt: {
+      cs: "Společenská herna s gaučem a terčem na šipky",
+      en: "Lounge game room with a sofa and dartboard",
+      de: "Lounge-Spielzimmer mit Sofa und Dartscheibe",
+    },
+  },
+  {
+    id: "exterier-drevo",
+    label: { cs: "dvůr a dřevo", en: "yard and firewood", de: "Hof und Brennholz" },
+    alt: {
+      cs: "Venkovní schodiště u domu a naskládané dřevo",
+      en: "Outdoor stairs by the house and stacked firewood",
+      de: "Außentreppe am Haus und gestapeltes Brennholz",
+    },
+  },
+  {
+    id: "podkrovi-hraci-koutek",
+    label: { cs: "podkroví: dětský koutek", en: "attic: kids corner", de: "Dachgeschoss: Kinderecke" },
+    alt: {
+      cs: "Podkrovní pokoj s postelí a dětským stolkem",
+      en: "Attic room with a bed and a kids table",
+      de: "Dachgeschosszimmer mit Bett und Kindertisch",
+    },
+  },
+  {
+    id: "podkrovi-dve-luzka",
+    label: { cs: "podkroví: dvě lůžka", en: "attic: two beds", de: "Dachgeschoss: zwei Betten" },
+    alt: {
+      cs: "Podkrovní ložnice s dvěma postelemi a střešním oknem",
+      en: "Attic bedroom with two beds and a skylight",
+      de: "Dachgeschoss-Schlafzimmer mit zwei Betten und Dachfenster",
+    },
+  },
+  {
+    id: "chodba-patro",
+    label: { cs: "chodba", en: "hallway", de: "Flur" },
+    alt: {
+      cs: "Světlá chodba v patře s knihovnou a dřevěným sloupem",
+      en: "Bright upstairs hallway with a bookshelf and wooden post",
+      de: "Heller Flur im Obergeschoss mit Bücherregal und Holzstütze",
     },
   },
 ];
@@ -307,20 +379,35 @@ export function getAllPhotos(locale: Locale): PhotoItem[] {
   });
 }
 
+/** Fotky dřív v sekci Dům — v galerii je ukazujeme jako první. */
+const GALLERY_PRIORITY_IDS = [
+  "loznice-1",
+  "koupelna-sprcha",
+  "kuchyne",
+  "sauna-interier",
+  "herna-ping-pong",
+] as const;
+
 export function getGalleryImages(locale: Locale): PhotoItem[] {
-  return getAllPhotos(locale);
+  const all = getAllPhotos(locale);
+  const priority = new Set<string>(GALLERY_PRIORITY_IDS);
+  const first = GALLERY_PRIORITY_IDS.map((id) => all.find((photo) => photo.id === id)).filter(
+    (photo): photo is PhotoItem => Boolean(photo),
+  );
+  const rest = all.filter((photo) => !priority.has(photo.id));
+  return [...first, ...rest];
 }
 
 /**
  * Jediná cesta k fotce v úvodu. Rozměr je v lib/image-sizes.ts.
  * Snímek z dronu je asi 1000 px — soubor nezvětšovat.
  */
-export const HERO_IMAGE_PATH = "/foto/dron-dum.jpg";
+export const HERO_IMAGE_PATH = "/foto/dron-dum-hero.jpg";
 
 const HERO_IMAGE_ALT: L = {
-  cs: "Letecký pohled na dům Ubytování u Holoubka v Pasohlávkách, v pozadí vesnice a obloha",
-  en: "Aerial view of the Ubytování u Holoubka house in Pasohlávky, with the village and sky behind",
-  de: "Luftaufnahme des Hauses Ubytování u Holoubka in Pasohlávky, im Hintergrund Dorf und Himmel",
+  cs: "Letecký pohled na dům Ubytování u Holoubka v Pasohlávkách, v pozadí vesnice",
+  en: "Aerial view of the Ubytování u Holoubka house in Pasohlávky, with the village behind",
+  de: "Luftaufnahme des Hauses Ubytování u Holoubka in Pasohlávky, im Hintergrund das Dorf",
 };
 
 export function getHeroImage(locale: Locale) {
@@ -332,23 +419,6 @@ export function getHeroImage(locale: Locale) {
     height,
   };
 }
-
-/* Coverflow karty */
-export const COVERFLOW_CARDS: Array<{ id: string; photoId: string; name: L }> = [
-  { id: "loznice", photoId: "loznice-1", name: { cs: "Ložnice", en: "Bedroom", de: "Schlafzimmer" } },
-  { id: "kuchyn", photoId: "kuchyne", name: { cs: "Kuchyň", en: "Kitchen", de: "Küche" } },
-  { id: "obyvak", photoId: "obyvaci-pokoj", name: { cs: "Obývák", en: "Living room", de: "Wohnzimmer" } },
-  { id: "herna", photoId: "herna-ping-pong", name: { cs: "Herny", en: "Game rooms", de: "Spielzimmer" } },
-  { id: "koupelna", photoId: "koupelna-sprcha", name: { cs: "Koupelna", en: "Bathroom", de: "Bad" } },
-];
-
-export const HOUSE_FACTS_ROW: Array<{ value: string; label: L }> = [
-  { value: "250 m²", label: { cs: "plocha", en: "area", de: "Fläche" } },
-  { value: "4", label: { cs: "ložnice", en: "bedrooms", de: "Schlafzimmer" } },
-  { value: "15", label: { cs: "lůžek", en: "beds", de: "Betten" } },
-  { value: "3", label: { cs: "koupelny", en: "bathrooms", de: "Bäder" } },
-  { value: "ano", label: { cs: "sauna", en: "sauna", de: "Sauna" } },
-];
 
 export const PROCESS_STEPS: Array<{ title: L; text: L }> = [
   {
@@ -638,7 +708,7 @@ export const FAQ_ITEMS: Array<{ q: L; a: L; todo?: string }> = [
 const cs = {
   nav: {
     house: "Dům",
-    gallery: "Fotografie",
+    gallery: "Fotky",
     booking: "Rezervace",
     reviews: "Recenze",
     faq: "FAQ",
@@ -652,9 +722,8 @@ const cs = {
   },
   hero: {
     eyebrow: "Pasohlávky 70",
-    title: "Celý dům u Nových Mlýnů\n15 lůžek",
-    sentence:
-      "Pronajímáte si dům sami, bez dalších hostů. K jezeru je to asi pět minut pěšky.",
+    title: "Celý dům u Nových\nMlýnů 15 lůžek",
+    sentence: "Máte dům jen pro sebe. K jezeru dojdete pěšky za pár minut.",
     ctaPrevio: "Zkontrolovat termín",
     ctaCall: "Zavolat",
     facts: ["15 lůžek, 4 ložnice, 3 koupelny", "Sauna a dvě herny", "9,0 na Booking.com"],
@@ -682,7 +751,8 @@ const cs = {
         text: "Bezpečná, plně oplocená zahrada ideální pro děti i domácí mazlíčky.",
       },
     ],
-    note: "Nekuřácký dům. Topení radiátory a kamny na dřevo.",
+    note: "Nekuřácký dům. Topení elektrickými radiátory a kamny na dřevo.",
+    cardCta: "Prohlédnout fotky",
     prev: "Předchozí",
     next: "Další",
   },
@@ -822,9 +892,8 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: "Pasohlávky 70",
-    title: "Whole house by Nové Mlýny\nfor up to 15 guests",
-    sentence:
-      "You have the house to yourselves, no other guests. About a five-minute walk to the lake.",
+    title: "Whole house by Nové\nMlýny — 15 beds",
+    sentence: "The house is yours alone. A short walk to the lake.",
     ctaPrevio: "Check availability",
     ctaCall: "Call",
     facts: ["15 beds, 4 bedrooms, 3 bathrooms", "Sauna and two game rooms", "9.0 on Booking.com"],
@@ -852,7 +921,8 @@ const en: Dictionary = {
         text: "A safe, fully fenced garden for children and pets.",
       },
     ],
-    note: "Non-smoking. Heating by radiators and a wood stove.",
+    note: "Non-smoking. Heating by electric radiators and a wood stove.",
+    cardCta: "Browse photos",
     prev: "Previous",
     next: "Next",
   },
@@ -970,9 +1040,8 @@ const de: Dictionary = {
   },
   hero: {
     eyebrow: "Pasohlávky 70",
-    title: "Ganzes Haus an den Nové Mlýny\nfür bis zu 15 Personen",
-    sentence:
-      "Sie mieten das gesamte Haus ohne weitere Gäste, nur 5 Minuten zu Fuß zum Wasser.",
+    title: "Ganzes Haus an den Nové\nMlýny — 15 Betten",
+    sentence: "Das Haus gehört nur Ihnen. Zum See sind es ein paar Minuten zu Fuß.",
     ctaPrevio: "Freie Termine und Preis anzeigen",
     ctaCall: "Anrufen",
     facts: ["15 Betten, 4 Schlafzimmer, 3 Bäder", "Sauna und zwei Spielzimmer", "9,0 auf Booking.com"],
@@ -1001,6 +1070,7 @@ const de: Dictionary = {
       },
     ],
     note: "Nichtraucherhaus. Heizung über Elektroheizkörper und Holzofen.",
+    cardCta: "Fotos ansehen",
     prev: "Zurück",
     next: "Weiter",
   },
@@ -1119,7 +1189,13 @@ export function buildLodgingJsonLd(locale: Locale) {
     url: pageUrl,
     telephone: PHONE_LABEL,
     email: EMAIL,
-    image: [`${SITE_URL}/foto/exterier-dum.jpg`],
+    image: [
+      `${SITE_URL}/foto/exterier-dum.jpg`,
+      `${SITE_URL}/foto/dron-dum-hero.jpg`,
+      `${SITE_URL}/foto/sauna-interier.jpg`,
+      `${SITE_URL}/foto/kuchyne.jpg`,
+      `${SITE_URL}/foto/herna-ping-pong.jpg`,
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: ADDRESS_STREET,

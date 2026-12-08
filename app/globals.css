@@ -10,8 +10,8 @@
   --color-ink: #1e2421;
   --color-dark: #1e2421;
   /* Tlumená šalvějově šedá */
-  --color-mid: #525b56;
-  --color-soft: #525b56;
+  --color-mid: #333333;
+  --color-soft: #3a3a3a;
   /* Tmavá lesní / lahvová zeleň (CTA) */
   --color-accent: #244d36;
   --color-accent-lt: #1b3a28;
@@ -26,8 +26,8 @@
 }
 
 :root {
-  --nav-h: 76px;
-  --content-max: 1120px;
+  --nav-h: 84px;
+  --content-max: 1240px;
   --bg-alt: var(--color-bg-alt);
 }
 
@@ -38,7 +38,7 @@
 
 @media (max-width: 768px) {
   :root {
-    --nav-h: 68px;
+    --nav-h: 72px;
   }
 }
 
@@ -109,14 +109,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .reveal {
-    opacity: 1;
-    transform: none;
     transition: none;
   }
 }
 
 /* ---------------------------------------------------------------------------
- *  Hero (layout jako psisalonpucci.cz, barvy JI)
+ *  Hero (půlka: text vlevo, foto vpravo)
  * ------------------------------------------------------------------------- */
 .hero {
   position: relative;
@@ -141,14 +139,28 @@
   mask-image: linear-gradient(#000 70%, transparent 100%);
 }
 
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 245, 240, 0.22) 0%,
+    rgba(246, 245, 240, 0.18) 55%,
+    rgba(246, 245, 240, 0.42) 100%
+  );
+}
+
 .hero-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Široký dron snímek: dům leží vpravo od středu. */
-  object-position: 66% 42%;
+  /* Dron: dům uprostřed / mírně vpravo. */
+  object-position: 55% 45%;
 }
 
 /* Bližší dron v mřížce galerie, dům je vpravo od středu snímku. */
@@ -169,16 +181,18 @@
   z-index: 2;
   box-sizing: border-box;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: -24px auto 0;
-  padding: 0 20px 40px;
+  padding: 0 16px 40px;
 }
 
 .hero-copy {
   display: flex;
   width: 100%;
+  max-width: 34rem;
   flex-direction: column;
   align-items: flex-start;
+  gap: 0;
   color: var(--color-ink);
 }
 
@@ -192,17 +206,20 @@
 }
 
 .hero h1 {
-  max-width: 14em;
-  margin: 10px 0 0;
-  font-size: clamp(2rem, 9vw, 2.5rem);
-  line-height: 1.1;
+  margin: 14px 0 0;
+  font-size: clamp(1.85rem, 7vw, 2.5rem);
+  line-height: 1.12;
   font-weight: 700;
   color: var(--color-dark);
 }
 
+.hero-title-line {
+  display: block;
+}
+
 .hero-sub {
   max-width: 36em;
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.6;
@@ -215,7 +232,7 @@
   flex-direction: column;
   align-items: stretch;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 28px;
 }
 
 .hero-btn {
@@ -262,11 +279,11 @@
 }
 
 .hero-facts {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 20px 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 12px;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -298,7 +315,7 @@
   .hero {
     min-height: 100svh;
     flex-direction: row;
-    align-items: center;
+    align-items: stretch;
     justify-content: flex-start;
     padding-top: var(--nav-h);
   }
@@ -307,26 +324,32 @@
     position: absolute;
     inset: 0 0 0 auto;
     aspect-ratio: auto;
-    width: 58.5%;
+    width: 52%;
     max-height: none;
     min-height: 0;
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(0, 0, 0, 0.18) 6%,
-      rgba(0, 0, 0, 0.45) 13%,
-      rgba(0, 0, 0, 0.72) 20%,
-      rgba(0, 0, 0, 0.92) 26%,
-      #000 30%
+      rgba(0, 0, 0, 0.35) 8%,
+      rgba(0, 0, 0, 0.75) 16%,
+      #000 24%
     );
     mask-image: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(0, 0, 0, 0.18) 6%,
-      rgba(0, 0, 0, 0.45) 13%,
-      rgba(0, 0, 0, 0.72) 20%,
-      rgba(0, 0, 0, 0.92) 26%,
-      #000 30%
+      rgba(0, 0, 0, 0.35) 8%,
+      rgba(0, 0, 0, 0.75) 16%,
+      #000 24%
+    );
+  }
+
+  .hero-media::after {
+    background: linear-gradient(
+      90deg,
+      rgba(246, 245, 240, 0.55) 0%,
+      rgba(246, 245, 240, 0.28) 28%,
+      rgba(246, 245, 240, 0.14) 55%,
+      rgba(246, 245, 240, 0.1) 100%
     );
   }
 
@@ -336,28 +359,35 @@
 
   .hero-photo-desktop {
     display: block;
-    top: auto;
-    bottom: 0;
-    height: 80%;
+    inset: 0;
+    height: 100%;
     object-fit: cover;
-    object-position: 80% 50%;
+    object-position: 52% 42%;
   }
 
   .hero-shell {
+    /* Plná šířka viewportu, padding = přesně levá hrana loga v headeru */
+    display: flex;
+    width: 100%;
     max-width: none;
     margin: 0;
-    padding: 28px 24px 40px max(28px, calc((100vw - var(--content-max)) / 2 + 24px));
-    transform: none;
+    padding: 0 max(24px, calc((100vw - var(--content-max)) / 2 + 24px));
+    align-items: center;
   }
 
   .hero-copy {
-    width: min(28rem, calc(41.5vw - max(28px, (100vw - var(--content-max)) / 2 + 24px) - 20px));
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 38rem;
   }
 
   .hero h1 {
-    font-size: clamp(2.05rem, 3vw, 2.85rem);
+    font-size: clamp(2.15rem, 2.6vw, 2.55rem);
     line-height: 1.12;
-    max-width: 13em;
+  }
+
+  .hero-title-line {
+    white-space: nowrap;
   }
 
   .hero-kicker {
@@ -365,40 +395,50 @@
   }
 
   .hero-sub {
-    max-width: 480px;
+    max-width: 28em;
     margin-top: 18px;
-    font-size: clamp(0.95rem, 1.6vw, 1.125rem);
+    font-size: 1.05rem;
+    line-height: 1.55;
   }
 
   .hero-actions {
     width: auto;
     max-width: 100%;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    margin-top: 24px;
+    gap: 12px;
+    margin-top: 28px;
   }
 
   .hero-btn {
     width: auto;
-    min-height: 48px;
-    padding: 12px 18px;
+    flex: 0 1 auto;
+    min-height: 46px;
+    padding: 11px 16px;
     white-space: nowrap;
   }
 
   .hero-btn-call {
-    border-width: 2px;
-    padding: 12px 20px;
+    border-width: 1.5px;
+    padding: 11px 16px;
   }
 
   .hero-facts {
-    flex-flow: wrap;
-    gap: 14px 28px;
-    margin-top: 24px;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: 28px;
+    row-gap: 12px;
+    margin-top: 28px;
+  }
+
+  .hero-facts li:last-child {
+    grid-column: 1;
   }
 
   .hero-facts li {
-    font-size: 15px;
+    font-size: 14px;
   }
 }
 
@@ -407,138 +447,6 @@
   .hero-btn-call:hover {
     transition: none;
     transform: none;
-  }
-}
-
-/* ---------------------------------------------------------------------------
- *  Dum: Swiper coverflow (fotky na sirku)
- * ------------------------------------------------------------------------- */
-.apartment-coverflow {
-  width: 100%;
-  overflow-x: hidden;
-  overflow-y: visible;
-}
-
-.apartment-coverflow-swiper {
-  overflow: hidden;
-  padding: 12px 0 8px;
-  perspective: 1200px;
-}
-
-.apartment-coverflow-swiper .swiper-wrapper {
-  align-items: stretch;
-  transition-timing-function: ease-out !important;
-}
-
-.apartment-coverflow-swiper .apartment-coverflow-slide {
-  width: 92vw;
-  height: auto;
-  box-sizing: border-box;
-}
-
-@media (min-width: 768px) {
-  .apartment-coverflow-swiper .apartment-coverflow-slide {
-    width: 720px;
-  }
-}
-
-.apartment-coverflow-card {
-  display: block;
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
-}
-
-.apartment-coverflow-photo {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  border-radius: 6px;
-  background: var(--color-bg-alt);
-  box-shadow: 0 18px 40px rgba(30, 36, 33, 0.14);
-}
-
-.apartment-coverflow-title {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 2;
-  margin: 0;
-  padding: 2rem 1rem 0.9rem;
-  background: linear-gradient(180deg, transparent 0%, rgba(30, 36, 33, 0.72) 100%);
-  font-size: clamp(1.1rem, 2.4vw, 1.35rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
-  color: #fff;
-  text-align: center;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-.apartment-coverflow-slide.swiper-slide-active .apartment-coverflow-title {
-  opacity: 1;
-}
-
-.apartment-coverflow-dim {
-  position: absolute;
-  inset: 0;
-  background: rgba(30, 36, 33, 0.25);
-  opacity: 1;
-  pointer-events: none;
-  transition: opacity 0.6s ease-out;
-}
-
-.apartment-coverflow-slide.swiper-slide-active .apartment-coverflow-dim {
-  opacity: 0;
-}
-
-.apartment-coverflow-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 28px;
-}
-
-.apartment-coverflow-nav {
-  display: inline-flex;
-  width: 44px;
-  height: 44px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--color-dark);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.apartment-coverflow-nav:hover {
-  background: #fff;
-  border-color: rgba(30, 36, 33, 0.28);
-}
-
-.apartment-coverflow-counter {
-  min-width: 4.5rem;
-  text-align: center;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-mid);
-  font-variant-numeric: tabular-nums;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .apartment-coverflow-title,
-  .apartment-coverflow-dim {
-    transition: none;
   }
 }
 
@@ -571,11 +479,11 @@
     max-height: calc(100dvh - var(--nav-h));
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
+    gap: 8px;
     overflow-y: auto;
     border-bottom: 1px solid var(--color-line);
     background: rgba(246, 245, 240, 0.98);
-    padding: 24px 0 36px;
+    padding: 28px 0 40px;
     visibility: hidden;
     backdrop-filter: blur(16px);
     transition: left 0.3s ease, visibility 0.3s ease;
@@ -592,7 +500,7 @@
 
   .nav-menu a {
     display: block;
-    padding: 14px 24px;
+    padding: 16px 24px;
     font-size: 16px;
   }
 
@@ -600,7 +508,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 8px 24px 0;
+    margin: 12px 24px 0;
     border-radius: 6px;
   }
 }
