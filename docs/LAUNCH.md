@@ -22,4 +22,8 @@
 
 ## IČO
 
-Až majitelka pošle IČO / obchodní jméno, doplnit `OPERATOR_NAME` a `OPERATOR_ICO` v `lib/content.ts`.
+Hotovo v obsahu: Penzion Pasohlávky s.r.o., IČO 22531459.
+
+## Formulář
+
+Bez `NEXT_PUBLIC_WEB3FORMS_KEY` běží `mailto:` fallback. FormSubmit.co nepoužívat (Cloudflare blokuje AJAX).

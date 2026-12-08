@@ -18,9 +18,11 @@ GITHUB_ACTIONS=true CUSTOM_DOMAIN=false npm run build
 
 ## Formulář poptávky
 
-1. Ideálně: klíč z [web3forms.com](https://web3forms.com) na e-mail majitelky → `NEXT_PUBLIC_WEB3FORMS_KEY`
+1. Ideálně: klíč z [web3forms.com](https://web3forms.com) na e-mail majitelky (`pasohlavky2@gmail.com`) → GitHub Secret `NEXT_PUBLIC_WEB3FORMS_KEY`
 2. Nebo Formspree URL → `NEXT_PUBLIC_FORM_ENDPOINT`
-3. Bez klíče formulář otevře `mailto:` s vyplněnou poptávkou
+3. Bez klíče formulář otevře `mailto:` s vyplněnou poptávkou (spolehlivý fallback na GitHub Pages)
+
+FormSubmit.co nepoužíváme — Cloudflare challenge blokuje AJAX odeslání a první aktivace e-mailem je nespolehlivá.
 
 V CI nastavte GitHub Secrets se stejnými názvy (viz `.github/workflows/deploy.yml`).
 
