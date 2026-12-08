@@ -862,8 +862,8 @@ const cs = {
       submit: "Odeslat poptávku",
       sending: "Odesílám...",
       success: "Děkujeme, poptávka byla odeslána. Ozveme se co nejdřív.",
-      successMailto:
-        "Otevřel se e-mailový klient s vyplněnou poptávkou. Pošlete ji a ozveme se co nejdřív.",
+      successWhatsapp:
+        "Otevřel se WhatsApp s vyplněnou poptávkou. Stačí ji odeslat a ozveme se co nejdřív.",
       errorValidation: "Doplňte jméno, e-mail, telefon, termín, počet osob a souhlas.",
       errorDate: "Odjezd musí být po příjezdu.",
       errorSend: "Poptávku se nepodařilo odeslat. Zavolejte na",
@@ -1035,8 +1035,8 @@ const en: Dictionary = {
       submit: "Send enquiry",
       sending: "Sending...",
       success: "Thank you, your enquiry was sent. We will get back to you soon.",
-      successMailto:
-        "Your email app opened with the enquiry filled in. Send it and we will get back to you soon.",
+      successWhatsapp:
+        "WhatsApp opened with your enquiry filled in. Send it and we will get back to you soon.",
       errorValidation: "Add name, email, phone, dates, guests and consent.",
       errorDate: "Departure must be after arrival.",
       errorSend: "Could not send the enquiry. Please call",
@@ -1186,8 +1186,8 @@ const de: Dictionary = {
       submit: "Anfrage senden",
       sending: "Wird gesendet...",
       success: "Danke, Ihre Anfrage wurde gesendet. Wir melden uns bald.",
-      successMailto:
-        "Ihr E-Mail-Programm wurde mit der ausgefüllten Anfrage geöffnet. Senden Sie sie ab, wir melden uns bald.",
+      successWhatsapp:
+        "WhatsApp wurde mit Ihrer ausgefüllten Anfrage geöffnet. Senden Sie sie ab, wir melden uns bald.",
       errorValidation: "Bitte Name, E-Mail, Telefon, Termin, Personenzahl und Einwilligung ausfüllen.",
       errorDate: "Das Abreisedatum muss nach dem Anreisedatum liegen.",
       errorSend: "Anfrage konnte nicht gesendet werden. Bitte rufen Sie an unter",

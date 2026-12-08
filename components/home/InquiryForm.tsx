@@ -3,20 +3,27 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import {
-  EMAIL,
   getDict,
   MAX_GUESTS,
   PHONE_HREF,
   PHONE_LABEL,
   PRIVACY_PATH,
+  WHATSAPP_NUMBER,
 } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
-type Status = "idle" | "sending" | "success" | "mailto" | "validation" | "dateError" | "sendError";
+type Status =
+  | "idle"
+  | "sending"
+  | "success"
+  | "whatsapp"
+  | "validation"
+  | "dateError"
+  | "sendError";
 
 const FETCH_TIMEOUT_MS = 12_000;
 
-function buildMailto(fields: {
+function buildWhatsAppHref(fields: {
   name: string;
   email: string;
   phone: string;
@@ -25,8 +32,8 @@ function buildMailto(fields: {
   guests: number;
   message: string;
 }) {
-  const subject = `Poptávka U Holoubka: ${fields.arrival} - ${fields.departure} (${fields.guests} os.)`;
-  const body = [
+  const text = [
+    "Dobrý den, poptávka termínu u Holoubka:",
     `Jméno: ${fields.name}`,
     `E-mail: ${fields.email}`,
     `Telefon: ${fields.phone}`,
@@ -38,7 +45,7 @@ function buildMailto(fields: {
     .filter(Boolean)
     .join("\n");
 
-  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
 async function fetchWithTimeout(input: RequestInfo | URL, init: RequestInit = {}) {
@@ -137,9 +144,9 @@ export function InquiryForm({ locale }: { locale: Locale }) {
         return;
       }
 
-      // Bez klíče: otevře e-mailový klient hosta (spolehlivé na statickém hostingu).
-      window.location.href = buildMailto(payload);
-      setStatus("mailto");
+      // Bez e-mailové služby: otevře WhatsApp s vyplněnou poptávkou (funguje i na GH Pages).
+      window.location.href = buildWhatsAppHref(payload);
+      setStatus("whatsapp");
       form.reset();
     } catch {
       setStatus("sendError");
@@ -236,7 +243,7 @@ export function InquiryForm({ locale }: { locale: Locale }) {
 
       <div aria-live="polite" className="text-[14px]">
         {status === "success" ? <p className="font-medium text-accent">{f.success}</p> : null}
-        {status === "mailto" ? <p className="font-medium text-accent">{f.successMailto}</p> : null}
+        {status === "whatsapp" ? <p className="font-medium text-accent">{f.successWhatsapp}</p> : null}
         {status === "validation" ? <p className="text-red-700">{f.errorValidation}</p> : null}
         {status === "dateError" ? <p className="text-red-700">{f.errorDate}</p> : null}
         {status === "sendError" ? (
