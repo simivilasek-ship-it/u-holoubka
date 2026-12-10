@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { withBase } from "@/lib/paths";
 
-/** Produkční URL (GH Pages project site, dokud není vlastní doména). */
+/** Produkční URL (apex doména). */
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://simivilasek-ship-it.github.io/u-holoubka"; // repo slug = hyphen
+  "https://ubytovaniuholoubka.cz";
 export const SITE_NAME = "Ubytování u Holoubka";
 
 export const locales = ["cs"] as const;
@@ -28,7 +28,6 @@ export function sectionHref(_locale: Locale, id: string): string {
 
 export function buildSiteMetadata(_locale: Locale = "cs"): Metadata {
   const verificationId = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
-  // SITE_URL uz obsahuje project path (/u-holoubka) - nepridavat withBase znovu.
   const ogImage = `${SITE_URL}/foto/og-u-holoubka.jpg`;
 
   return {
