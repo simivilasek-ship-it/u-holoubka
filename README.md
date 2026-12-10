@@ -10,10 +10,10 @@ cp .env.example .env.local   # volitelně doplňte Web3Forms klíč
 npm run dev
 ```
 
-Build (jako na GitHub Pages):
+Build (jako na GitHub Pages, cesty od kořene):
 
 ```bash
-GITHUB_ACTIONS=true CUSTOM_DOMAIN=false npm run build
+npm run build
 ```
 
 ## Formulář poptávky
@@ -28,11 +28,10 @@ V CI nastavte GitHub Secrets se stejnými názvy (viz `.github/workflows/deploy.
 
 ## Doména a Search Console
 
-- Aktuální Pages URL: https://simivilasek-ship-it.github.io/u-holoubka/
-- Deploy staví s `CUSTOM_DOMAIN=false` → `basePath=/u-holoubka` (nutné pro project site)
-- Vlastní doména později: `CUSTOM_DOMAIN=true`, `public/CNAME`, DNS u registrátora, `NEXT_PUBLIC_SITE_URL`
+- Produkční URL: https://ubytovaniuholoubka.cz/ (`www` vede na stejný web přes DNS)
+- Deploy staví z kořene (bez `basePath`) a do `out/` dává `CNAME` i `.nojekyll`
 - Search Console: verification → secret `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` → znovu deploy
-- Sitemap: `https://simivilasek-ship-it.github.io/u-holoubka/sitemap.xml`
+- Sitemap: `https://ubytovaniuholoubka.cz/sitemap.xml`
 
 ## Obsah
 

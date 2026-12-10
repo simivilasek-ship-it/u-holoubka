@@ -32,18 +32,23 @@ jobs:
 
       - name: Build static export
         env:
-          # GitHub Pages project URL: /u-holoubka.
-          # Vlastni domena: NEXT_PUBLIC_BASE_PATH prazdne, CUSTOM_DOMAIN=true, public/CNAME.
-          CUSTOM_DOMAIN: "false"
-          NEXT_PUBLIC_BASE_PATH: "/u-holoubka"
-          NEXT_PUBLIC_SITE_URL: "https://simivilasek-ship-it.github.io/u-holoubka"
+          # Apex ubytovaniuholoubka.cz — cesty od korene, zadny project path.
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: "https://ubytovaniuholoubka.cz"
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.NEXT_PUBLIC_WEB3FORMS_KEY }}
           NEXT_PUBLIC_FORM_ENDPOINT: ${{ secrets.NEXT_PUBLIC_FORM_ENDPOINT }}
           NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
         run: npm run build
 
-      - name: Ensure .nojekyll (serve _next on Pages)
-        run: touch out/.nojekyll
+      - name: Ensure CNAME and .nojekyll in the Pages artifact
+        run: |
+          # Next copies public/ into out/. Rewrite both files after the build so
+          # the artifact root always has them (upload-pages-artifact keeps them;
+          # it only excludes .git and .github).
+          printf '%s\n' 'ubytovaniuholoubka.cz' > out/CNAME
+          touch out/.nojekyll
+          test "$(tr -d '\r\n' < out/CNAME)" = 'ubytovaniuholoubka.cz'
+          test -f out/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

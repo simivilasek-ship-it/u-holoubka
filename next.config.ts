@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-/** "/u-holoubka", "u-holoubka/" → "/u-holoubka"; prazdne a "/" → "". */
+/** "/foo", "foo/" → "/foo"; prazdne a "/" → "". */
 function normalizeBasePath(value: string): string {
   const trimmed = value.trim();
   if (!trimmed || trimmed === "/") return "";
@@ -8,18 +8,12 @@ function normalizeBasePath(value: string): string {
   return withSlash.replace(/\/+$/, "");
 }
 
-// Prednost: NEXT_PUBLIC_BASE_PATH (i prazdny retezec = koren).
-// Jinak GitHub Pages project site: /u-holoubka, pokud CUSTOM_DOMAIN neni true.
-// next/image s unoptimized basePath samo neprida — verejne soubory prefixuje withBase().
+// Apex domena: web bezi z korene. Prefix jen kdyz je NEXT_PUBLIC_BASE_PATH
+// vylozene nastaveny. next/image s unoptimized basePath samo neprida —
+// verejne soubory prefixuje withBase().
 const configuredBasePath = process.env.NEXT_PUBLIC_BASE_PATH;
-const onPages = process.env.GITHUB_ACTIONS === "true";
-const customDomain = process.env.CUSTOM_DOMAIN === "true";
 const basePath =
-  configuredBasePath !== undefined
-    ? normalizeBasePath(configuredBasePath)
-    : onPages && !customDomain
-      ? "/u-holoubka"
-      : "";
+  configuredBasePath !== undefined ? normalizeBasePath(configuredBasePath) : "";
 
 const nextConfig: NextConfig = {
   output: "export",
