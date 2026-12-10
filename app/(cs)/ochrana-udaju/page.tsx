@@ -31,7 +31,7 @@ export const metadata = {
     description:
       "Jak Penzion Pasohlávky s.r.o. zpracovává osobní údaje z poptávek a komunikace s hosty Ubytování u Holoubka.",
   },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: true },
 };
 
 export default function PrivacyPage() {

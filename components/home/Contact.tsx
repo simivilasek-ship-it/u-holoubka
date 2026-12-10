@@ -7,6 +7,7 @@ import {
   getDict,
   PHONE_HREF,
   PHONE_LABEL,
+  PREVIO_URL,
   whatsappHref,
 } from "@/lib/content";
 import type { Locale } from "@/lib/site";
@@ -129,6 +130,17 @@ export function Contact({ locale }: { locale: Locale }) {
             <h3 className="m-0 text-[1.35rem] leading-tight font-bold text-dark">
               {t.contact.formTitle}
             </h3>
+            <p className="mt-2 text-[15px] leading-snug text-mid">{t.contact.formLead}</p>
+            <p className="mt-3 text-[14px]">
+              <a
+                href={PREVIO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-accent underline-offset-2 hover:underline"
+              >
+                {t.contact.form.altPrevio}
+              </a>
+            </p>
             <div className="mt-6">
               <InquiryForm locale={locale} />
             </div>

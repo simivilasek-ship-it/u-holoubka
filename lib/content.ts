@@ -163,45 +163,45 @@ const RAW_PHOTOS: RawPhoto[] = [
     id: "loznice-1",
     label: { cs: "první ložnice", en: "first bedroom", de: "erstes Schlafzimmer" },
     alt: {
-      cs: "První ložnice v domě Ubytování u Holoubka",
-      en: "First bedroom in Ubytování u Holoubka",
-      de: "Erstes Schlafzimmer im Haus Ubytování u Holoubka",
+      cs: "První ložnice s manželskou postelí v domě Ubytování u Holoubka",
+      en: "First bedroom with a double bed at Ubytování u Holoubka",
+      de: "Erstes Schlafzimmer mit Doppelbett im Haus Ubytování u Holoubka",
     },
   },
   {
     id: "loznice-2",
     label: { cs: "druhá ložnice", en: "second bedroom", de: "zweites Schlafzimmer" },
     alt: {
-      cs: "Druhá ložnice v domě Ubytování u Holoubka",
-      en: "Second bedroom in Ubytování u Holoubka",
-      de: "Zweites Schlafzimmer im Haus Ubytování u Holoubka",
+      cs: "Druhá ložnice s postelemi připravenými pro hosty",
+      en: "Second bedroom with beds made for guests",
+      de: "Zweites Schlafzimmer mit fertig bezogenen Betten",
     },
   },
   {
     id: "loznice-3",
     label: { cs: "třetí ložnice", en: "third bedroom", de: "drittes Schlafzimmer" },
     alt: {
-      cs: "Třetí ložnice v domě Ubytování u Holoubka",
-      en: "Third bedroom in Ubytování u Holoubka",
-      de: "Drittes Schlafzimmer im Haus Ubytování u Holoubka",
+      cs: "Třetí ložnice se světlým interiérem a postelemi",
+      en: "Third bedroom with a bright interior and beds",
+      de: "Drittes Schlafzimmer mit hellem Interieur und Betten",
     },
   },
   {
     id: "loznice-4",
     label: { cs: "čtvrtá ložnice", en: "fourth bedroom", de: "viertes Schlafzimmer" },
     alt: {
-      cs: "Čtvrtá ložnice v domě Ubytování u Holoubka",
-      en: "Fourth bedroom in Ubytování u Holoubka",
-      de: "Viertes Schlafzimmer im Haus Ubytování u Holoubka",
+      cs: "Čtvrtá ložnice připravená pro více hostů",
+      en: "Fourth bedroom ready for several guests",
+      de: "Viertes Schlafzimmer für mehrere Gäste",
     },
   },
   {
     id: "koupelna-sprcha",
     label: { cs: "koupelna se sprchou", en: "bathroom with shower", de: "Badezimmer mit Dusche" },
     alt: {
-      cs: "Koupelna se sprchovým koutem",
-      en: "Bathroom with shower cabin",
-      de: "Badezimmer mit Dusche",
+      cs: "Koupelna se sprchovým koutem a umyvadlem",
+      en: "Bathroom with shower cabin and washbasin",
+      de: "Badezimmer mit Dusche und Waschbecken",
     },
   },
   {
@@ -732,6 +732,26 @@ export const FAQ_ITEMS: Array<{ q: L; a: L; todo?: string }> = [
       de: "Etwa 500 m zu den Stauseen Nové Mlýny.",
     },
   },
+  {
+    q: {
+      cs: "Jak si zarezervuji termín?",
+      en: "How do I book dates?",
+      de: "Wie buche ich einen Termin?",
+    },
+    a: {
+      cs: "Nejjednodušší je zkontrolovat termín a cenu v Previu. Nebo zavolejte, napište WhatsApp, nebo pošlete poptávku ve formuláři níže.",
+      en: "Easiest is to check dates and price in Previo. Or call, WhatsApp, or send the enquiry form below.",
+      de: "Am einfachsten prüfen Sie Termin und Preis in Previo. Oder anrufen, WhatsApp schreiben oder das Formular unten senden.",
+    },
+  },
+  {
+    q: { cs: "Jaká je kauce?", en: "What is the damage deposit?", de: "Wie hoch ist die Kaution?" },
+    a: {
+      cs: "Kauce je 5 000 Kč převodem (7 dní před příjezdem, vrácení do 7 dní).",
+      en: "The damage deposit is CZK 5,000 by transfer (7 days before arrival, refund within 7 days).",
+      de: "Die Kaution beträgt 5.000 Kč per Überweisung (7 Tage vor Anreise, Rückerstattung binnen 7 Tagen).",
+    },
+  },
 ];
 
 const cs = {
@@ -751,10 +771,11 @@ const cs = {
   },
   hero: {
     eyebrow: "Pasohlávky 70",
-    title: "Celý dům u Nových\nMlýnů 15 lůžek",
+    title: "Celý dům u Nových\nMlýnů, 15 lůžek",
     sentence: "Máte dům jen pro sebe. K jezeru dojdete pěšky za pár minut.",
     ctaPrevio: "Zkontrolovat termín",
     ctaCall: "Zavolat",
+    ctaEnquire: "Nebo napište poptávku",
     facts: ["15 lůžek, 4 ložnice, 3 koupelny", "Sauna a dvě herny", "9,0 na Booking.com"],
   },
   house: {
@@ -799,6 +820,8 @@ const cs = {
     subtitle:
       "Ceny jsou v Previu. Na webu je nemáme. Minimální pobyt jsou 2 dny, platba převodem na fakturu.",
     cta: "Zkontrolovat termín a cenu",
+    ctaCall: "Zavolat",
+    ctaEnquire: "Poslat poptávku",
   },
   conditions: {
     title: "Podmínky pobytu",
@@ -828,11 +851,11 @@ const cs = {
     scoreCaption: "Booking.com",
     reviewCountLabel: "6 hodnocení",
     ctaPrevio: "Zkontrolovat termín a cenu",
-    ctaBooking: "Recenze na Booking.com",
+    ctaBooking: "Ověřit hodnocení na Booking.com",
   },
   faq: {
     title: "Časté otázky",
-    subtitle: "Parkování, lůžka, sauna, minimální pobyt, platba, psi a vzdálenost k vodě.",
+    subtitle: "Rezervace, parkování, lůžka, sauna, kauce, platba, psi a vzdálenost k vodě.",
   },
   location: {
     title: "Lokalita",
@@ -849,6 +872,7 @@ const cs = {
     whatsappLabel: "WhatsApp",
     addressLabel: "Adresa",
     formTitle: "Poptávka termínu",
+    formLead: "Nevíte přesný termín? Pošlete poptávku a ozveme se. Cenu uvidíte i hned v Previu.",
     form: {
       name: "Jméno",
       email: "E-mail",
@@ -867,11 +891,14 @@ const cs = {
       errorValidation: "Doplňte jméno, e-mail, telefon, termín, počet osob a souhlas.",
       errorDate: "Odjezd musí být po příjezdu.",
       errorSend: "Poptávku se nepodařilo odeslat. Zavolejte na",
+      altPrevio: "Zkontrolovat termín v Previu",
+      altCall: "Zavolat",
     },
   },
   sticky: {
     call: "Zavolat",
-    book: "Termíny",
+    book: "Zkontrolovat termín",
+    ariaLabel: "Rychlé akce: zavolat nebo zkontrolovat termín",
   },
   footer: {
     description:
@@ -924,10 +951,11 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: "Pasohlávky 70",
-    title: "Whole house by Nové\nMlýny — 15 beds",
+    title: "Whole house by Nové\nMlýny, 15 beds",
     sentence: "The house is yours alone. A short walk to the lake.",
     ctaPrevio: "Check availability",
     ctaCall: "Call",
+    ctaEnquire: "Or send an enquiry",
     facts: ["15 beds, 4 bedrooms, 3 bathrooms", "Sauna and two game rooms", "9.0 on Booking.com"],
   },
   house: {
@@ -972,6 +1000,8 @@ const en: Dictionary = {
     subtitle:
       "Prices are in Previo. We do not list them on this website. Minimum stay is 2 days, payment by bank transfer against an invoice.",
     cta: "Check dates and price",
+    ctaCall: "Call",
+    ctaEnquire: "Send an enquiry",
   },
   conditions: {
     title: "Stay conditions",
@@ -1001,11 +1031,11 @@ const en: Dictionary = {
     scoreCaption: "on Booking.com",
     reviewCountLabel: "6 reviews",
     ctaPrevio: "Check dates and price",
-    ctaBooking: "Reviews on Booking.com",
+    ctaBooking: "Verify reviews on Booking.com",
   },
   faq: {
     title: "FAQ",
-    subtitle: "Parking, beds, sauna, minimum stay, payment, pets and distance to the water.",
+    subtitle: "Booking, parking, beds, sauna, deposit, payment, pets and distance to the water.",
   },
   location: {
     title: "Location",
@@ -1022,6 +1052,7 @@ const en: Dictionary = {
     whatsappLabel: "WhatsApp",
     addressLabel: "Address",
     formTitle: "Ask about dates",
+    formLead: "Not sure about dates yet? Send an enquiry and we will reply. You can also check price in Previo.",
     form: {
       name: "Name",
       email: "Email",
@@ -1040,11 +1071,14 @@ const en: Dictionary = {
       errorValidation: "Add name, email, phone, dates, guests and consent.",
       errorDate: "Departure must be after arrival.",
       errorSend: "Could not send the enquiry. Please call",
+      altPrevio: "Check dates in Previo",
+      altCall: "Call",
     },
   },
   sticky: {
     call: "Call",
-    book: "Dates",
+    book: "Check dates",
+    ariaLabel: "Quick actions: call or check dates",
   },
   footer: {
     description:
@@ -1075,10 +1109,11 @@ const de: Dictionary = {
   },
   hero: {
     eyebrow: "Pasohlávky 70",
-    title: "Ganzes Haus an den Nové\nMlýny — 15 Betten",
+    title: "Ganzes Haus an den Nové\nMlýny, 15 Betten",
     sentence: "Das Haus gehört nur Ihnen. Zum See sind es ein paar Minuten zu Fuß.",
     ctaPrevio: "Freie Termine und Preis anzeigen",
     ctaCall: "Anrufen",
+    ctaEnquire: "Oder Anfrage senden",
     facts: ["15 Betten, 4 Schlafzimmer, 3 Bäder", "Sauna und zwei Spielzimmer", "9,0 auf Booking.com"],
   },
   house: {
@@ -1123,6 +1158,8 @@ const de: Dictionary = {
     subtitle:
       "Termine und Preis prüfen Sie in Previo. Auf dieser Website gibt es keine Preistabelle. Mindestaufenthalt 2 Tage, Zahlung per Überweisung auf Rechnung.",
     cta: "Freie Termine und Preis anzeigen",
+    ctaCall: "Anrufen",
+    ctaEnquire: "Anfrage senden",
   },
   conditions: {
     title: "Aufenthaltsbedingungen",
@@ -1152,11 +1189,11 @@ const de: Dictionary = {
     scoreCaption: "auf Booking.com",
     reviewCountLabel: "6 Bewertungen",
     ctaPrevio: "Termin und Preis prüfen",
-    ctaBooking: "Bewertungen auf Booking.com",
+    ctaBooking: "Bewertungen auf Booking.com prüfen",
   },
   faq: {
     title: "Häufige Fragen",
-    subtitle: "Parken, Betten, Sauna, Mindestaufenthalt, Zahlung, Haustiere und Entfernung zum Wasser.",
+    subtitle: "Buchung, Parken, Betten, Sauna, Kaution, Zahlung, Haustiere und Entfernung zum Wasser.",
   },
   location: {
     title: "Lage",
@@ -1173,6 +1210,7 @@ const de: Dictionary = {
     whatsappLabel: "WhatsApp",
     addressLabel: "Adresse",
     formTitle: "Terminanfrage",
+    formLead: "Termin noch unklar? Senden Sie eine Anfrage. Preis sehen Sie auch sofort in Previo.",
     form: {
       name: "Name",
       email: "E-Mail",
@@ -1191,11 +1229,14 @@ const de: Dictionary = {
       errorValidation: "Bitte Name, E-Mail, Telefon, Termin, Personenzahl und Einwilligung ausfüllen.",
       errorDate: "Das Abreisedatum muss nach dem Anreisedatum liegen.",
       errorSend: "Anfrage konnte nicht gesendet werden. Bitte rufen Sie an unter",
+      altPrevio: "Termin in Previo prüfen",
+      altCall: "Anrufen",
     },
   },
   sticky: {
     call: "Anrufen",
-    book: "Termine",
+    book: "Termin prüfen",
+    ariaLabel: "Schnellaktionen: anrufen oder Termin prüfen",
   },
   footer: {
     description:
@@ -1219,6 +1260,25 @@ export function buildLodgingJsonLd(locale: Locale) {
   const t = getDict(locale);
   const pageUrl = `${SITE_URL}${homeRoutes[locale]}`;
 
+  const organization = {
+    "@type": "Organization" as const,
+    "@id": `${pageUrl}#organization`,
+    name: OPERATOR_NAME,
+    legalName: OPERATOR_NAME,
+    taxID: OPERATOR_ICO,
+    url: pageUrl,
+    telephone: PHONE_LABEL,
+    email: EMAIL,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: ADDRESS_STREET,
+      addressLocality: ADDRESS_CITY,
+      postalCode: ADDRESS_POSTAL,
+      addressRegion: ADDRESS_REGION.cs,
+      addressCountry: "CZ",
+    },
+  };
+
   const lodging = {
     "@type": "LodgingBusiness" as const,
     "@id": `${pageUrl}#lodging`,
@@ -1239,12 +1299,19 @@ export function buildLodgingJsonLd(locale: Locale) {
       streetAddress: ADDRESS_STREET,
       addressLocality: ADDRESS_CITY,
       postalCode: ADDRESS_POSTAL,
+      addressRegion: ADDRESS_REGION.cs,
       addressCountry: "CZ",
     },
     geo: {
       "@type": "GeoCoordinates",
       latitude: GEO.lat,
       longitude: GEO.lng,
+    },
+    hasMap: MAPY_CZ_URL,
+    floorSize: {
+      "@type": "QuantitativeValue",
+      value: AREA_SQM,
+      unitCode: "MTK",
     },
     numberOfRooms: BEDROOMS_COUNT,
     numberOfBathroomsTotal: BATHROOMS_COUNT,
@@ -1253,7 +1320,6 @@ export function buildLodgingJsonLd(locale: Locale) {
     smokingAllowed: false,
     checkinTime: "15:00",
     checkoutTime: "10:00",
-    priceRange: "$$",
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: 9.0,
@@ -1266,11 +1332,26 @@ export function buildLodgingJsonLd(locale: Locale) {
       { "@type": "LocationFeatureSpecification", name: "Dvě herny", value: true },
       { "@type": "LocationFeatureSpecification", name: "Sauna", value: true },
       { "@type": "LocationFeatureSpecification", name: "Zahrada", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Wi-Fi", value: true },
       { "@type": "LocationFeatureSpecification", name: "Kuchyň", value: true },
     ],
-    availableLanguage: ["cs", "en", "de"],
-    sameAs: [BOOKING_URL, PREVIO_URL],
+    availableLanguage: ["cs"],
+    sameAs: [BOOKING_URL],
+    parentOrganization: { "@id": `${pageUrl}#organization` },
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: PREVIO_URL,
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
+      result: {
+        "@type": "LodgingReservation",
+        name: "Rezervace Ubytování u Holoubka",
+      },
+    },
   };
 
   const website = {
@@ -1279,7 +1360,7 @@ export function buildLodgingJsonLd(locale: Locale) {
     name: SITE_NAME,
     url: pageUrl,
     inLanguage: "cs-CZ",
-    publisher: { "@id": `${pageUrl}#lodging` },
+    publisher: { "@id": `${pageUrl}#organization` },
   };
 
   const faqPage = {
@@ -1297,6 +1378,6 @@ export function buildLodgingJsonLd(locale: Locale) {
 
   return {
     "@context": "https://schema.org",
-    "@graph": [website, lodging, faqPage],
+    "@graph": [organization, website, lodging, faqPage],
   };
 }

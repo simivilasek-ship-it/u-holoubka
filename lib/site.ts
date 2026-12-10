@@ -15,10 +15,10 @@ export const homeRoutes: Record<Locale, string> = {
 };
 
 const metaCopy = {
-  title: "Ubytování u Holoubka | Celý dům v Pasohlávkách, 15 lůžek",
+  title: "Ubytování u Holoubka | Celý dům Pasohlávky, 15 lůžek, sauna",
   description:
-    "Pronájem celého domu v Pasohlávkách 70 u Nových Mlýnů. 15 lůžek, 4 ložnice, 3 koupelny, sauna, dvě herny a oplocená zahrada. Rezervace napřímo. Hodnocení 9,0 na Booking.com.",
-  ogAlt: "Dům Ubytování u Holoubka v Pasohlávkách",
+    "Pronájem celého domu v Pasohlávkách 70 u Nových Mlýnů. 15 lůžek, 4 ložnice, 3 koupelny, sauna, dvě herny a oplocená zahrada. Termín a cenu uvidíte v Previu, nebo zavolejte. Hodnocení 9,0 na Booking.com.",
+  ogAlt: "Dům Ubytování u Holoubka v Pasohlávkách u Nových Mlýnů",
 };
 
 /** Cesty pro <Link> / router bez basePath (Next ho přidá sám). */
@@ -84,6 +84,8 @@ export function buildSiteMetadata(_locale: Locale = "cs"): Metadata {
       icon: [
         { url: withBase("/icons/favicon-16x16.png"), sizes: "16x16", type: "image/png" },
         { url: withBase("/icons/favicon-32x32.png"), sizes: "32x32", type: "image/png" },
+        { url: withBase("/icons/icon-192.png"), sizes: "192x192", type: "image/png" },
+        { url: withBase("/icons/icon-512.png"), sizes: "512x512", type: "image/png" },
       ],
       apple: [{ url: withBase("/icons/apple-touch-icon.png"), sizes: "180x180" }],
     },

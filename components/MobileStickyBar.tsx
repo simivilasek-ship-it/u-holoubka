@@ -31,7 +31,7 @@ export function MobileStickyBar({ locale }: { locale: Locale }) {
   return (
     <div
       role="region"
-      aria-label={t.nav.ariaNav}
+      aria-label={t.sticky.ariaLabel}
       aria-hidden={hidden}
       className={`fixed inset-x-0 bottom-0 z-[900] border-t border-line bg-[rgba(246,245,240,0.97)] px-3 pt-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))] backdrop-blur-[14px] transition-[opacity,transform] duration-300 max-lg:block lg:hidden ${
         hidden ? "pointer-events-none translate-y-full opacity-0" : "translate-y-0 opacity-100"

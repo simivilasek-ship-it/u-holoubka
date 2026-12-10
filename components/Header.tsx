@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
-import { getDict, PHONE_HREF, PHONE_LABEL } from "@/lib/content";
+import { getDict, PHONE_HREF, PHONE_LABEL, PREVIO_URL } from "@/lib/content";
 import { homeRoutes, sectionHref, type Locale } from "@/lib/site";
 
 function PhoneIcon({ className = "size-4" }: { className?: string }) {
@@ -72,7 +72,7 @@ export function Header({ locale }: { locale: Locale }) {
           href={homeRoutes[locale]}
           className="flex shrink-0 items-center no-underline"
           onClick={() => setOpen(false)}
-          aria-label="U Holoubka"
+          aria-label="Ubytování u Holoubka"
         >
           <BrandLogo />
         </Link>
@@ -92,15 +92,39 @@ export function Header({ locale }: { locale: Locale }) {
             </li>
           ))}
 
-          <li>
+          <li className="lg:hidden">
             <a
               href={PHONE_HREF}
               onClick={() => setOpen(false)}
               aria-label={`${t.nav.call} ${PHONE_LABEL}`}
-              className="nav-cta ml-0 inline-flex items-center justify-center gap-2 rounded-[6px] bg-accent px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:bg-accent-lt lg:ml-3 lg:px-5 lg:py-2.5"
+              className="inline-flex items-center justify-center gap-2 rounded-[6px] px-3 py-2.5 text-[13px] font-semibold text-accent no-underline"
             >
               <PhoneIcon />
               <span>{t.nav.call}</span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href={PREVIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="nav-cta ml-0 inline-flex items-center justify-center gap-2 rounded-[6px] bg-accent px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:bg-accent-lt lg:ml-3 lg:px-5 lg:py-2.5"
+            >
+              <span>{t.hero.ctaPrevio}</span>
+            </a>
+          </li>
+
+          <li className="hidden lg:list-item">
+            <a
+              href={PHONE_HREF}
+              aria-label={`${t.nav.call} ${PHONE_LABEL}`}
+              className="ml-1 inline-flex items-center justify-center gap-1.5 rounded-[6px] px-3 py-2.5 text-sm font-semibold text-accent no-underline transition-colors hover:text-accent-lt"
+            >
+              <PhoneIcon />
+              <span className="hidden xl:inline">{PHONE_LABEL}</span>
+              <span className="xl:hidden">{t.nav.call}</span>
             </a>
           </li>
         </ul>

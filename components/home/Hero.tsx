@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { getDict, getHeroImage, PHONE_HREF, PHONE_LABEL, PREVIO_URL } from "@/lib/content";
-import type { Locale } from "@/lib/site";
+import { sectionHref, type Locale } from "@/lib/site";
 
 export function Hero({ locale }: { locale: Locale }) {
   const t = getDict(locale);
@@ -59,6 +60,15 @@ export function Hero({ locale }: { locale: Locale }) {
               {t.hero.ctaCall} {PHONE_LABEL}
             </a>
           </div>
+
+          <p className="mt-4 text-[15px] text-mid">
+            <Link
+              href={sectionHref(locale, "poptavka")}
+              className="font-semibold text-accent underline-offset-2 hover:underline"
+            >
+              {t.hero.ctaEnquire}
+            </Link>
+          </p>
 
           <ul className="hero-facts">
             {t.hero.facts.map((item) => (

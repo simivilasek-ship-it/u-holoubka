@@ -14,7 +14,7 @@ export function BrandLogo({
   return (
     <Image
       src={src}
-      alt="U Holoubka"
+      alt="Ubytování u Holoubka"
       width={1024}
       height={195}
       className={`h-9 w-auto sm:h-10 ${className}`}

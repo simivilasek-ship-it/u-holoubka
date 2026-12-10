@@ -7,10 +7,19 @@ import {
   MAX_GUESTS,
   PHONE_HREF,
   PHONE_LABEL,
+  PREVIO_URL,
   PRIVACY_PATH,
   WHATSAPP_NUMBER,
 } from "@/lib/content";
 import type { Locale } from "@/lib/site";
+
+function todayIsoDate() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
 type Status =
   | "idle"
@@ -156,6 +165,7 @@ export function InquiryForm({ locale }: { locale: Locale }) {
   const labelClass = "block text-[12px] font-semibold tracking-[0.04em] text-mid uppercase";
   const inputClass =
     "mt-2 w-full rounded-[6px] border border-line bg-bg px-3.5 py-3 text-[16px] text-ink outline-none transition-[border-color,box-shadow] focus:border-accent focus:shadow-[0_0_0_3px_rgba(36,77,54,0.12)] sm:text-[15px]";
+  const minDate = todayIsoDate();
 
   return (
     <form id="poptavka" onSubmit={onSubmit} className="space-y-5" noValidate>
@@ -198,11 +208,11 @@ export function InquiryForm({ locale }: { locale: Locale }) {
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         <label className={labelClass}>
           {f.arrival}
-          <input type="date" name="arrival" required className={inputClass} />
+          <input type="date" name="arrival" min={minDate} required className={inputClass} />
         </label>
         <label className={labelClass}>
           {f.departure}
-          <input type="date" name="departure" required className={inputClass} />
+          <input type="date" name="departure" min={minDate} required className={inputClass} />
         </label>
         <label className={labelClass}>
           {f.guests}
@@ -211,7 +221,6 @@ export function InquiryForm({ locale }: { locale: Locale }) {
             name="guests"
             min={1}
             max={MAX_GUESTS}
-            defaultValue={8}
             required
             className={inputClass}
           />
@@ -264,6 +273,21 @@ export function InquiryForm({ locale }: { locale: Locale }) {
       >
         {status === "sending" ? f.sending : f.submit}
       </button>
+
+      <p className="text-[14px] leading-snug text-mid">
+        <a
+          href={PREVIO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-accent underline-offset-2 hover:underline"
+        >
+          {f.altPrevio}
+        </a>
+        {" · "}
+        <a href={PHONE_HREF} className="font-semibold text-accent underline-offset-2 hover:underline">
+          {f.altCall} {PHONE_LABEL}
+        </a>
+      </p>
     </form>
   );
 }
