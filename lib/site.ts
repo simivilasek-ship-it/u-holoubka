@@ -18,7 +18,7 @@ const metaCopy = {
   title: "Ubytování u Holoubka | Celý dům Pasohlávky, 15 lůžek, sauna",
   description:
     "Pronájem celého domu v Pasohlávkách 70 u Nových Mlýnů. 15 lůžek, 4 ložnice, 3 koupelny, sauna, dvě herny a oplocená zahrada. Termín a cenu uvidíte v Previu, nebo zavolejte. Hodnocení 9,0 na Booking.com.",
-  ogAlt: "Dům Ubytování u Holoubka v Pasohlávkách u Nových Mlýnů",
+  ogAlt: "Letecký pohled na dům Ubytování u Holoubka v Pasohlávkách, v pozadí vesnice",
 };
 
 /** Cesty pro <Link> / router bez basePath (Next ho přidá sám). */
@@ -28,7 +28,7 @@ export function sectionHref(_locale: Locale, id: string): string {
 
 export function buildSiteMetadata(_locale: Locale = "cs"): Metadata {
   const verificationId = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
-  const ogImage = `${SITE_URL}/foto/og-u-holoubka.jpg`;
+  const ogImage = `${SITE_URL}/foto/dron-dum-hero.jpg`;
 
   return {
     metadataBase: new URL(`${SITE_URL}/`),
@@ -63,8 +63,8 @@ export function buildSiteMetadata(_locale: Locale = "cs"): Metadata {
       images: [
         {
           url: ogImage,
-          width: 1200,
-          height: 630,
+          width: 1024,
+          height: 766,
           alt: metaCopy.ogAlt,
         },
       ],
